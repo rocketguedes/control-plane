@@ -6,6 +6,7 @@ Agents = "audiomuseai,apple-music"
 BaseURL = "https://music.guedescloud.com.br"
 CoverArtPriority = "cover.*, folder.*, front.*, embedded"
 CoverArtQuality = 85
+DevAPIv1 = true
 EnableNaturalSorting = true
 EnableWebPEncoding = true
 EnforceNonRootUser = true
