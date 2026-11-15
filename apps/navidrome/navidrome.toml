@@ -44,7 +44,6 @@ ArtistParticipations = true
 cnid.Aliases = [ "cnid" ]
 composer.Split = [ ]
 genre.Split = [ ";", "," ]
-key.Aliases = [ "tkey", "key", "initialkey", "----:com.apple.itunes:initialkey", "wm/initialkey" ]
 plid.Album = true
 plid.Aliases = [ "plid" ]
 
