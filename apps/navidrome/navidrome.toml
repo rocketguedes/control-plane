@@ -20,9 +20,6 @@ Schedule = "0 0 * * *"
 [Jellyfin]
 Enabled = true
 
-[LastFM]
-ScrobbleFirstArtistOnly = true
-
 [PID]
 Album = "plid|albumartistid,album,albumversion,releasedate"
 Track = "cnid|albumid,discnumber,tracknumber,title"
