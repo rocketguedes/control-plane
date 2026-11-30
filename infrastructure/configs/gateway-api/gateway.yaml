@@ -72,20 +72,6 @@ spec:
             name: wildcard-guedescloud-com-br-tls
             namespace: kube-system
 
-    - name: id-https
-      protocol: HTTPS
-      port: 443
-      hostname: id.guedescloud.com.br
-      allowedRoutes:
-        namespaces:
-          from: All
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - kind: Secret
-            name: wildcard-guedescloud-com-br-tls
-            namespace: kube-system
-
     - name: monitoring-https
       protocol: HTTPS
       port: 443

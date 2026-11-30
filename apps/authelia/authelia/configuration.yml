@@ -14,10 +14,6 @@ identity_validation:
   reset_password:
     jwt_secret: '{{ secret "/app/secrets/JWT_SECRET" }}'
 authentication_backend:
-  password_reset:
-    custom_url: "https://id.guedescloud.com.br"
-  password_change:
-    disable: true
   refresh_interval: "5 minutes"
   ldap:
     address: "ldap://lldap-service.lldap.svc.cluster.local:3890"
