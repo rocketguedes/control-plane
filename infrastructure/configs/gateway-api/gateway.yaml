@@ -44,20 +44,6 @@ spec:
             name: wildcard-guedescloud-com-br-tls
             namespace: kube-system
 
-    - name: bnc-https
-      protocol: HTTPS
-      port: 443
-      hostname: bnc.guedescloud.com.br
-      allowedRoutes:
-        namespaces:
-          from: All
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - kind: Secret
-            name: wildcard-guedescloud-com-br-tls
-            namespace: kube-system
-
     - name: chat-https
       protocol: HTTPS
       port: 443
