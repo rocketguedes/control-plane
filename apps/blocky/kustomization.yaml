@@ -4,7 +4,6 @@ namespace: blocky
 resources:
   - configmap.yaml
   - deployment.yaml
-  - httproute.yaml
   - service.yaml
   - serviceaccount.yaml
 configMapGenerator:
