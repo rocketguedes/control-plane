@@ -10,12 +10,12 @@ resources:
   - statefulset.yaml
 images:
   - name: ghcr.io/fluxerapp/fluxer-users
-    newTag: 2026.1123.214037 # {"$imagepolicy": "flux-system:fluxer-users:tag"}
-    digest: sha256:dedc4d4d758949c153c390959068dd50e81595695480258227891925882f882c # {"$imagepolicy": "flux-system:fluxer-users:digest"}
+    newTag: 2026.1128.132611 # {"$imagepolicy": "flux-system:fluxer-users:tag"}
+    digest: sha256:22c44aff82785ee31d3e94823fb2775b9fab0845e04179c681a5893f685f5555 # {"$imagepolicy": "flux-system:fluxer-users:digest"}
   - name: docker.io/library/busybox
     newTag: 1.37.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2026.1123.214037 # {"$imagepolicy": "flux-system:fluxer-users:tag"}
+      app.kubernetes.io/version: 2026.1128.132611 # {"$imagepolicy": "flux-system:fluxer-users:tag"}
