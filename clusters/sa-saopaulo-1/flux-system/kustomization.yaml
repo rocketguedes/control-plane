@@ -28,6 +28,9 @@ patches:
             memory: 256Mi
           limits:
             memory: 512Mi
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --sops-age-secret=sops-age
   - target:
       kind: Deployment
       name: source-controller

@@ -13,8 +13,6 @@ spec:
     - name: fluxer-static
   decryption:
     provider: sops
-    secretRef:
-      name: sops-age
   interval: 1h0m0s
   timeout: 5m0s
   path: ./apps/fluxer/caddy

@@ -18,8 +18,6 @@ spec:
     - name: livekit
   decryption:
     provider: sops
-    secretRef:
-      name: sops-age
   interval: 1h0m0s
   timeout: 5m0s
   path: ./apps/fluxer/fluxer-api
