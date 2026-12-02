@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: artifact-generator
+rules:
+  - apiGroups:
+      - source.toolkit.fluxcd.io
+    resources:
+      - externalartifacts
+    verbs:
+      - get
+      - list
+      - create
+      - patch
+      - delete
+  - apiGroups:
+      - source.toolkit.fluxcd.io
+    resources:
+      - externalartifacts/status
+    verbs:
+      - patch

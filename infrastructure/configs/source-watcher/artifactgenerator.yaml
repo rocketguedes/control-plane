@@ -41,7 +41,7 @@ metadata:
   name: apps
   namespace: flux-system
 spec:
-  serviceAccountName: source-watcher
+  serviceAccountName: artifact-generator
   sources:
     - alias: repo
       kind: GitRepository
