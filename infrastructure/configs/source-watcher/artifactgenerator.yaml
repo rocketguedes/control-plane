@@ -1,0 +1,56 @@
+---
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: controllers
+  namespace: flux-system
+spec:
+  sources:
+    - alias: repo
+      kind: GitRepository
+      name: flux-system
+  pathPattern: "@repo/infrastructure/controllers/{name}"
+  artifacts:
+    - name: "controller-{name}"
+      originRevision: "@repo"
+      copy:
+        - from: "@repo/infrastructure/controllers/{name}/**"
+          to: "@artifact/"
+---
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: configs
+  namespace: flux-system
+spec:
+  sources:
+    - alias: repo
+      kind: GitRepository
+      name: flux-system
+  pathPattern: "@repo/infrastructure/configs/{name}"
+  artifacts:
+    - name: "config-{name}"
+      originRevision: "@repo"
+      copy:
+        - from: "@repo/infrastructure/configs/{name}/**"
+          to: "@artifact/"
+---
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: apps
+  namespace: flux-system
+spec:
+  serviceAccountName: source-watcher
+  sources:
+    - alias: repo
+      kind: GitRepository
+      name: flux-system
+  pathPattern: "@repo/apps/{namespace}/{component}"
+  artifacts:
+    - name: "{component}"
+      namespace: "{namespace}"
+      originRevision: "@repo"
+      copy:
+        - from: "@repo/apps/{namespace}/{component}/**"
+          to: "@artifact/"
