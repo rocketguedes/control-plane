@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: forgejo
+  labels:
+    app.kubernetes.io/name: forgejo
+    app.kubernetes.io/instance: forgejo
+    app.kubernetes.io/component: forgejo
+data:
+  FORGEJO__DATABASE__DB_TYPE: postgres
+  FORGEJO__DATABASE__HOST: postgresql-rw.postgresql.svc.cluster.local:5432
+  FORGEJO__DATABASE__NAME: forgejo
+  FORGEJO__DATABASE__USER: forgejo
+  FORGEJO__METRICS__ENABLED: "true"
+  FORGEJO__OAUTH2_CLIENT__ACCOUNT_LINKING: auto
+  FORGEJO__OAUTH2_CLIENT__ENABLE_AUTO_REGISTRATION: "true"
+  FORGEJO__OAUTH2_CLIENT__USERNAME: preferred_username
+  FORGEJO__SECURITY__INSTALL_LOCK: "true"
+  FORGEJO__SERVER__DISABLE_SSH: "true"
+  FORGEJO__SERVER__DOMAIN: forge.guedescloud.com.br
+  FORGEJO__SERVER__HTTP_ADDR: "::"
+  FORGEJO__SERVER__INTERNAL_LISTENER_PATH: /tmp/gitea/forgejo.sock
+  FORGEJO__SERVER__LANDING_PAGE: login
+  FORGEJO__SERVER__LFS_START_SERVER: "true"
+  FORGEJO__SERVER__LOCAL_ROOT_URL: http://localhost:3000/
+  FORGEJO__SERVER__ROOT_URL: https://forge.guedescloud.com.br/
+  FORGEJO__SERVER__START_SSH_SERVER: "false"
+  FORGEJO__SERVICE__ALLOW_ONLY_EXTERNAL_REGISTRATION: "true"
+  FORGEJO__SERVICE__ENABLE_INTERNAL_SIGNIN: "false"
+  FORGEJO__SERVICE__REQUIRE_SIGNIN_VIEW: "true"
+  FORGEJO__SESSION__PROVIDER: db
