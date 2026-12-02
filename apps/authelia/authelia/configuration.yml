@@ -170,4 +170,24 @@ identity_providers:
         consent_mode: "implicit"
         require_pkce: true
         token_endpoint_auth_method: "client_secret_post"
+      - client_id: "forgejo"
+        client_name: "forgejo"
+        client_secret: '{{ secret "/app/secrets/OIDC_FORGEJO_CLIENT_SECRET" }}'
+        public: false
+        redirect_uris:
+          - "https://forge.guedescloud.com.br/user/oauth2/oidc/callback"
+        scopes:
+          - "openid"
+          - "profile"
+          - "email"
+          - "groups"
+        claims_policy: "default"
+        grant_types:
+          - "authorization_code"
+        response_types:
+          - "code"
+        authorization_policy: "one_factor"
+        consent_mode: "implicit"
+        require_pkce: true
+        token_endpoint_auth_method: "client_secret_basic"
 ...
