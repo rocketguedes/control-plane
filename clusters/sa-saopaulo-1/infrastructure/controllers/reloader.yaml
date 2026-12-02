@@ -8,10 +8,9 @@ spec:
   dependsOn:
     - name: namespaces
   interval: 1h0m0s
-  path: ./infrastructure/controllers/reloader
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: controller-reloader
   timeout: 2m0s
   wait: true

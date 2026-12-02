@@ -13,11 +13,11 @@ spec:
     - name: lldap
     - name: namespaces
   interval: 1h0m0s
-  path: ./apps/authelia/authelia
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: authelia
+    namespace: authelia
   timeout: 2m0s
   wait: true
 ---

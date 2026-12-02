@@ -11,9 +11,9 @@ spec:
     provider: sops
   interval: 1h0m0s
   timeout: 5m0s
-  path: ./apps/fluxer/meilisearch
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: meilisearch
+    namespace: fluxer
   prune: true
   wait: true

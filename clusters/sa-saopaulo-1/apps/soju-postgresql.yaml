@@ -36,10 +36,10 @@ spec:
         has(status.applied) &&
         status.applied == false
   interval: 1h0m0s
-  path: ./apps/soju/postgresql
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: postgresql
+    namespace: soju
   timeout: 2m0s
   wait: true

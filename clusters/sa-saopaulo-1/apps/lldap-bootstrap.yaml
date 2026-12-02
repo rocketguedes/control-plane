@@ -11,10 +11,10 @@ spec:
     - name: lldap
     - name: namespaces
   interval: 1h0m0s
-  path: ./apps/lldap/lldap-bootstrap
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: lldap-bootstrap
+    namespace: lldap
   timeout: 2m0s
   wait: true

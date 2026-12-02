@@ -6,10 +6,9 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1h0m0s
-  path: ./infrastructure/configs/image-automation
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: config-image-automation
   timeout: 5m0s
   wait: true

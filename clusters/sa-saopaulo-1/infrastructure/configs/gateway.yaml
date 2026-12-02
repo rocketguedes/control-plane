@@ -8,10 +8,9 @@ spec:
   dependsOn:
     - name: certificate-issuer
   interval: 1h0m0s
-  path: ./infrastructure/configs/gateway-api
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: config-gateway-api
   timeout: 2m0s
   wait: true

@@ -8,10 +8,9 @@ spec:
   dependsOn:
     - name: gateway-api
   interval: 1h0m0s
-  path: ./infrastructure/controllers/cilium
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: controller-cilium
   timeout: 5m0s
   wait: true

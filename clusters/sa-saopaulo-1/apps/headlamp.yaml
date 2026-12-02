@@ -10,11 +10,11 @@ spec:
   dependsOn:
     - name: namespaces
   interval: 1h0m0s
-  path: ./apps/headlamp/headlamp
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: headlamp
+    namespace: headlamp
   timeout: 2m0s
   wait: true
 ---

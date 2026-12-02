@@ -11,11 +11,11 @@ spec:
     - name: namespaces
     - name: victoria-logs
   interval: 1h0m0s
-  path: ./apps/vector/vector
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: vector
+    namespace: vector
   timeout: 2m0s
   wait: true
 ---

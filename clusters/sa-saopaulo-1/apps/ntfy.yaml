@@ -11,11 +11,11 @@ spec:
     - name: namespaces
     - name: ntfy-postgresql
   interval: 1h0m0s
-  path: ./apps/ntfy/ntfy
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: ntfy
+    namespace: ntfy
   timeout: 2m0s
   wait: true
 ---

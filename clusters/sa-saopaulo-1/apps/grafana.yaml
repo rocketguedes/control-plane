@@ -11,11 +11,11 @@ spec:
     - name: grafana-postgresql
     - name: namespaces
   interval: 1h0m0s
-  path: ./apps/monitoring/grafana
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: grafana
+    namespace: monitoring
   timeout: 2m0s
   wait: true
 ---

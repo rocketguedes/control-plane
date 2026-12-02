@@ -9,11 +9,10 @@ spec:
     - name: cloudnative-pg
     - name: namespaces
   interval: 1h0m0s
-  path: ./infrastructure/configs/postgresql
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: config-postgresql
   timeout: 5m0s
   wait: true
 ---

@@ -9,10 +9,9 @@ spec:
     - name: cilium
     - name: namespaces
   interval: 1h0m0s
-  path: ./infrastructure/controllers/cert-manager
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: controller-cert-manager
   timeout: 2m0s
   wait: true

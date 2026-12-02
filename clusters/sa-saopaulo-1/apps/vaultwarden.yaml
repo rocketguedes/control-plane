@@ -11,11 +11,11 @@ spec:
     - name: namespaces
     - name: vaultwarden-postgresql
   interval: 1h0m0s
-  path: ./apps/vaultwarden/vaultwarden
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: vaultwarden
+    namespace: vaultwarden
   timeout: 2m0s
   wait: true
 ---

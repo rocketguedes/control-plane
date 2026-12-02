@@ -12,11 +12,11 @@ spec:
     - name: keda
     - name: namespaces
   interval: 1h0m0s
-  path: ./apps/audiomuse-ai/audiomuse-ai
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: audiomuse-ai
+    namespace: audiomuse-ai
   timeout: 10m0s
   wait: true
 ---

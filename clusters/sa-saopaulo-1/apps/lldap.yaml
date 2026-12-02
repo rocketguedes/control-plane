@@ -11,11 +11,11 @@ spec:
     - name: lldap-postgresql
     - name: namespaces
   interval: 1h0m0s
-  path: ./apps/lldap/lldap
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: lldap
+    namespace: lldap
   timeout: 2m0s
   wait: true
 ---

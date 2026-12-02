@@ -8,11 +8,10 @@ spec:
   dependsOn:
     - name: system-upgrade-controller
   interval: 1h0m0s
-  path: ./infrastructure/configs/k3s-upgrade
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: config-k3s-upgrade
   timeout: 2m0s
   wait: true
 ---

@@ -8,10 +8,9 @@ spec:
   dependsOn:
     - name: cilium
   interval: 1h0m0s
-  path: ./infrastructure/controllers/system-upgrade-controller
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: controller-system-upgrade-controller
   timeout: 2m0s
   wait: true

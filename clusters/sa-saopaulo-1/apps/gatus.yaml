@@ -11,11 +11,11 @@ spec:
     - name: namespaces
     - name: gatus-postgresql
   interval: 1h0m0s
-  path: ./apps/gatus/gatus
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: gatus
+    namespace: gatus
   timeout: 2m0s
   wait: true
 ---

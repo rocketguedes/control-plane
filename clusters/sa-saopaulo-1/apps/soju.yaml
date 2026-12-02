@@ -11,11 +11,11 @@ spec:
     - name: namespaces
     - name: soju-postgresql
   interval: 1h0m0s
-  path: ./apps/soju/soju
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: soju
+    namespace: soju
   timeout: 2m0s
   wait: true
 ---

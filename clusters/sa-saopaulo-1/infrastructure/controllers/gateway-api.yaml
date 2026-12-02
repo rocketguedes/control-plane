@@ -6,10 +6,9 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1h0m0s
-  path: ./infrastructure/controllers/gateway-api
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: controller-gateway-api
   timeout: 2m0s
   wait: true

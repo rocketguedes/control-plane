@@ -8,10 +8,9 @@ spec:
   dependsOn:
     - name: cilium
   interval: 1h0m0s
-  path: ./infrastructure/controllers/cloudnative-pg
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: controller-cloudnative-pg
   timeout: 2m0s
   wait: true

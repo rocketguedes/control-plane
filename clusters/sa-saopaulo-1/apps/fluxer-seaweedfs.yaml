@@ -11,9 +11,9 @@ spec:
     provider: sops
   interval: 1h0m0s
   timeout: 5m0s
-  path: ./apps/fluxer/seaweedfs
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: seaweedfs
+    namespace: fluxer
   prune: true
   wait: true

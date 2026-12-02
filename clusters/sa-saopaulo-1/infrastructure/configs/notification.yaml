@@ -8,10 +8,9 @@ spec:
   decryption:
     provider: sops
   interval: 1h0m0s
-  path: ./infrastructure/configs/notification
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: config-notification
   timeout: 5m0s
   wait: true

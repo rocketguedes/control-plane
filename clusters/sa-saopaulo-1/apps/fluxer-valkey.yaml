@@ -11,9 +11,9 @@ spec:
     provider: sops
   interval: 1h0m0s
   timeout: 5m0s
-  path: ./apps/fluxer/valkey
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: valkey
+    namespace: fluxer
   prune: true
   wait: true

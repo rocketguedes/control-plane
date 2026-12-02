@@ -11,11 +11,11 @@ spec:
     - name: certificate-issuer
     - name: namespaces
   interval: 1h0m0s
-  path: ./apps/headscale/headscale
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: headscale
+    namespace: headscale
   timeout: 15m0s
   wait: true
 ---
