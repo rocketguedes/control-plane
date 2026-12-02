@@ -17,8 +17,8 @@ images:
     newTag: 3.7.7 # {"$imagepolicy": "flux-system:audiomuse-ai:tag"}
     digest: sha256:0b46a778c25e7eab0d7362cea521fbbba846b0580f8e055d1b66360e5bb0e746 # {"$imagepolicy": "flux-system:audiomuse-ai:digest"}
   - name: docker.io/library/busybox
-    newTag: 1.37.0 # {"$imagepolicy": "flux-system:busybox:tag"}
-    digest: sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec # {"$imagepolicy": "flux-system:busybox:digest"}
+    newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
+    digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: audiomuse-ai
