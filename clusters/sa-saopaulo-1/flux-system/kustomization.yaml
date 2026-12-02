@@ -33,7 +33,7 @@ patches:
         value: --sops-age-secret=sops-age
   - target:
       kind: Deployment
-      name: source-controller
+      name: "(source-controller|source-watcher)"
     patch: |-
       - op: replace
         path: /spec/template/spec/containers/0/resources
