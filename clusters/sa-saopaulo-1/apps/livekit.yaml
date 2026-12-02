@@ -10,7 +10,7 @@ spec:
   dependsOn:
     - name: namespaces
   interval: 1h0m0s
-  path: ./apps/livekit
+  path: ./apps/livekit/livekit
   prune: true
   sourceRef:
     kind: GitRepository

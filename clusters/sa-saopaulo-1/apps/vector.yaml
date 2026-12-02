@@ -11,7 +11,7 @@ spec:
     - name: namespaces
     - name: victoria-logs
   interval: 1h0m0s
-  path: ./apps/vector
+  path: ./apps/vector/vector
   prune: true
   sourceRef:
     kind: GitRepository
