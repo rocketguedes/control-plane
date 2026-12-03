@@ -18,7 +18,6 @@ data:
   FLUXER_S3_BUCKET_UPLOADS: fluxer-uploads
   FLUXER_S3_ENDPOINT: http://seaweedfs:8333
   FLUXER_S3_FORCE_PATH_STYLE: 'true'
-  FLUXER_S3_PUBLIC_ENDPOINT: http://seaweedfs:8333
   FLUXER_SELF_HOSTED: 'true'
   FLUXER_STATIC_CDN_ENDPOINT: https://chat.guedescloud.com.br
   FLUXER_TRUST_CLIENT_IP_HEADER: 'true'
