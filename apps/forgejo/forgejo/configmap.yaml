@@ -7,6 +7,7 @@ metadata:
     app.kubernetes.io/instance: forgejo
     app.kubernetes.io/component: forgejo
 data:
+  FORGEJO__ADMIN__EXTERNAL_USER_DISABLE_FEATURES: manage_password
   FORGEJO__DATABASE__DB_TYPE: postgres
   FORGEJO__DATABASE__HOST: postgresql-rw.postgresql.svc.cluster.local:5432
   FORGEJO__DATABASE__NAME: forgejo
