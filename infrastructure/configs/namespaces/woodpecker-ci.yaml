@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: woodpecker-ci
+  # NOTE: Requires 'enforce: baseline' because Woodpecker's Kubernetes backend
+  # creates ephemeral pipeline step pods that do not inject
+  # allowPrivilegeEscalation=false, capabilities.drop=[ALL], or seccompProfile
+  # globally unless configured per step. Control-plane pods (server/agent)
+  # still enforce restricted pod security settings.
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
