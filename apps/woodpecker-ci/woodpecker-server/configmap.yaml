@@ -8,6 +8,7 @@ metadata:
     app.kubernetes.io/component: server
 data:
   WOODPECKER_ADMIN: leandro
+  WOODPECKER_AUTHENTICATE_PUBLIC_REPOS: "true"
   WOODPECKER_DATABASE_DRIVER: postgres
   WOODPECKER_FORCE_IGNORE_SERVICE_FAILURE: "false"
   WOODPECKER_FORGEJO_URL: https://forge.guedescloud.com.br
