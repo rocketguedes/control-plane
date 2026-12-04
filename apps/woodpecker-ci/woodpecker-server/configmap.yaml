@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: woodpecker-server
+  labels:
+    app.kubernetes.io/name: woodpecker-server
+    app.kubernetes.io/instance: woodpecker-ci
+    app.kubernetes.io/component: server
+data:
+  WOODPECKER_ADMIN: leandro
+  WOODPECKER_DATABASE_DRIVER: postgres
+  WOODPECKER_FORGEJO_URL: https://forge.guedescloud.com.br
+  WOODPECKER_FORGEJO: "true"
+  WOODPECKER_HOST: https://ci.guedescloud.com.br
+  WOODPECKER_METRICS_SERVER_ADDR: ":9001"
+  WOODPECKER_OPEN: "false"

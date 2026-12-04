@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: woodpecker-ci
+resources:
+  - configmap.yaml
+  - httproute.yaml
+  - secret.yaml
+  - service-headless.yaml
+  - service.yaml
+  - serviceaccount.yaml
+  - statefulset.yaml
+images:
+  - name: docker.io/woodpeckerci/woodpecker-server
+    newTag: v3.21.0 # {"$imagepolicy": "flux-system:woodpecker-server:tag"}
+    digest: sha256:54000bd06b022dcac0b8fd987072c43766ed10b7643cf25ad9ff70af51196f08 # {"$imagepolicy": "flux-system:woodpecker-server:digest"}
+  - name: docker.io/library/busybox
+    newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
+    digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 # {"$imagepolicy": "flux-system:busybox:digest"}
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: woodpecker-ci
+      app.kubernetes.io/version: v3.21.0 # {"$imagepolicy": "flux-system:woodpecker-server:tag"}
