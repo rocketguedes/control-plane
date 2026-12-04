@@ -13,4 +13,4 @@ data:
   WOODPECKER_FORGEJO: "true"
   WOODPECKER_HOST: https://ci.guedescloud.com.br
   WOODPECKER_METRICS_SERVER_ADDR: ":9001"
-  WOODPECKER_OPEN: "false"
+  WOODPECKER_OPEN: "true"
