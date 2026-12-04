@@ -9,6 +9,7 @@ metadata:
 data:
   WOODPECKER_ADMIN: leandro
   WOODPECKER_DATABASE_DRIVER: postgres
+  WOODPECKER_FORCE_IGNORE_SERVICE_FAILURE: "false"
   WOODPECKER_FORGEJO_URL: https://forge.guedescloud.com.br
   WOODPECKER_FORGEJO: "true"
   WOODPECKER_HOST: https://ci.guedescloud.com.br
