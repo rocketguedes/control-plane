@@ -3,6 +3,8 @@ kind: Kustomization
 namespace: woodpecker-ci
 resources:
   - configmap.yaml
+  - limitrange.yaml
+  - resourcequota.yaml
   - role.yaml
   - rolebinding.yaml
   - secret.yaml

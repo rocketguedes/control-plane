@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: woodpecker-agent
+  labels:
+    app.kubernetes.io/name: woodpecker-agent
+    app.kubernetes.io/instance: woodpecker-ci
+    app.kubernetes.io/component: agent
+spec:
+  hard:
+    requests.cpu: "1000m"
+    requests.memory: 3Gi
+    limits.memory: 12Gi
+    pods: "14"
+    persistentvolumeclaims: "7"
+    requests.storage: 25Gi
