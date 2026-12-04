@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: woodpecker-agent
+  labels:
+    app.kubernetes.io/name: woodpecker-agent
+    app.kubernetes.io/instance: woodpecker-ci
+    app.kubernetes.io/component: agent
+spec:
+  ipFamilyPolicy: PreferDualStack
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: woodpecker-agent
+    app.kubernetes.io/instance: woodpecker-ci
+    app.kubernetes.io/component: agent
+  ports:
+    - name: http
+      appProtocol: http
+      protocol: TCP
+      port: 3000
+      targetPort: http

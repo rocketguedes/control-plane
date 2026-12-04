@@ -1,0 +1,3 @@
+images:
+  - path: data/WOODPECKER_BACKEND_K8S_PERMISSION_INIT_IMAGE
+    kind: ConfigMap
