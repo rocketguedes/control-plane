@@ -38,9 +38,6 @@ spec:
       containers:
         - name: blocky
           image: ghcr.io/0xerr0r/blocky
-          envFrom:
-            - configMapRef:
-                name: blocky
           ports:
             - name: dns-tcp
               containerPort: 53

@@ -22,4 +22,3 @@ data:
   POSTGRES_HOST: postgresql-rw.postgresql.svc.cluster.local
   POSTGRES_PORT: "5432"
   POSTGRES_USER: audiomuse
-  TZ: America/Bahia

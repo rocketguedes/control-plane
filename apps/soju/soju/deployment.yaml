@@ -53,9 +53,6 @@ spec:
       containers:
         - name: soju
           image: codeberg.org/emersion/soju
-          env:
-            - name: TZ
-              value: America/Bahia
           ports:
             - name: ircs-u
               containerPort: 6667

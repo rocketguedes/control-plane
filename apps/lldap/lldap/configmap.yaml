@@ -11,4 +11,3 @@ data:
   LLDAP_KEY_FILE: ""
   LLDAP_LDAP_BASE_DN: dc=guedescloud,dc=com,dc=br
   LLDAP_LDAP_HOST: "::"
-  TZ: America/Bahia

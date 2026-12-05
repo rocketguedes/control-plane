@@ -20,4 +20,3 @@ data:
   SSO_ENABLED: "true"
   SSO_ONLY: "true"
   SSO_SCOPES: openid profile email offline_access
-  TZ: America/Bahia
