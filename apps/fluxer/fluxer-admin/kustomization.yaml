@@ -8,9 +8,9 @@ resources:
   - service.yaml
 images:
   - name: ghcr.io/fluxerapp/fluxer-admin
-    newTag: 2026.1201.4730 # {"$imagepolicy": "flux-system:fluxer-admin:tag"}
-    digest: sha256:160bb5c1e5fea1a68353ee902a400765be4fb37e0f52f66041d3d37102065382 # {"$imagepolicy": "flux-system:fluxer-admin:digest"}
+    newTag: 2026.1204.232334 # {"$imagepolicy": "flux-system:fluxer-admin:tag"}
+    digest: sha256:ae680d365d212bf15692f6435eafee45d371b8e3e35e905eaacdaef674846dbb # {"$imagepolicy": "flux-system:fluxer-admin:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2026.1201.4730 # {"$imagepolicy": "flux-system:fluxer-admin:tag"}
+      app.kubernetes.io/version: 2026.1204.232334 # {"$imagepolicy": "flux-system:fluxer-admin:tag"}
