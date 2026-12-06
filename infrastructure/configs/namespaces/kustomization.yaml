@@ -4,6 +4,7 @@ resources:
   - audiomuse-ai.yaml
   - authelia.yaml
   - blocky.yaml
+  - buildkit.yaml
   - cert-manager.yaml
   - feishin.yaml
   - fluxer.yaml

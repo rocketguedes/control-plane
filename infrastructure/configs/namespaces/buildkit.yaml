@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: buildkit
+  # NOTE: Requires 'enforce: privileged' because buildkitd runs inside a
+  # dedicated Kubernetes user namespace (hostUsers: false) and requires
+  # container-level privileged: true within that isolated user namespace
+  # for overlayfs/runc worker execution (per moby/buildkit userns guide).
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted
