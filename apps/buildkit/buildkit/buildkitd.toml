@@ -1,0 +1,12 @@
+[log]
+  format = "json"
+
+[grpc]
+  address = [ "unix:///run/buildkit/buildkitd.sock", "tcp://:1234" ]
+  debugAddress = ":6060"
+
+[worker.oci]
+  reservedSpace = "10%"
+  maxUsedSpace = "80%"
+  minFreeSpace = "20%"
+  max-parallelism = 4
