@@ -10,3 +10,6 @@
   maxUsedSpace = "80%"
   minFreeSpace = "20%"
   max-parallelism = 4
+
+[registry."docker.io"]
+  mirrors = [ "mirror.gcr.io" ]
