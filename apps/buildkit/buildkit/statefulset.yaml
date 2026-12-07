@@ -57,30 +57,21 @@ spec:
           securityContext:
             privileged: true
           startupProbe:
-            exec:
-              command:
-                - buildctl
-                - debug
-                - workers
+            grpc:
+              port: 1234
             initialDelaySeconds: 5
             periodSeconds: 5
             timeoutSeconds: 3
             failureThreshold: 30
           livenessProbe:
-            exec:
-              command:
-                - buildctl
-                - debug
-                - workers
+            grpc:
+              port: 1234
             periodSeconds: 30
             timeoutSeconds: 5
             failureThreshold: 3
           readinessProbe:
-            exec:
-              command:
-                - buildctl
-                - debug
-                - workers
+            grpc:
+              port: 1234
             periodSeconds: 10
             timeoutSeconds: 3
             failureThreshold: 3
