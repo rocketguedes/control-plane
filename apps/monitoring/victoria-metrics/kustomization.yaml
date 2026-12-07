@@ -15,9 +15,9 @@ configMapGenerator:
       - prometheus.yml
 images:
   - name: docker.io/victoriametrics/victoria-metrics
-    newTag: v1.157.0 # {"$imagepolicy": "flux-system:victoria-metrics:tag"}
-    digest: sha256:322a7a92fdcc269280e9c38af94c83bc76827a31b792acbc60e44394e7f29c20 # {"$imagepolicy": "flux-system:victoria-metrics:digest"}
+    newTag: v1.158.0 # {"$imagepolicy": "flux-system:victoria-metrics:tag"}
+    digest: sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af # {"$imagepolicy": "flux-system:victoria-metrics:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: monitoring
-      app.kubernetes.io/version: v1.157.0 # {"$imagepolicy": "flux-system:victoria-metrics:tag"}
+      app.kubernetes.io/version: v1.158.0 # {"$imagepolicy": "flux-system:victoria-metrics:tag"}
