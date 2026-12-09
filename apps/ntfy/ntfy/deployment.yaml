@@ -24,7 +24,7 @@ spec:
         app.kubernetes.io/component: ntfy-pod
       annotations:
         prometheus.io/path: /metrics
-        prometheus.io/port: "8093"
+        prometheus.io/port: "9090"
         prometheus.io/scrape: "true"
     spec:
       serviceAccountName: ntfy
@@ -70,6 +70,9 @@ spec:
           ports:
             - name: http-ntfy
               containerPort: 8093
+              protocol: TCP
+            - name: metrics
+              containerPort: 9090
               protocol: TCP
           volumeMounts:
             - name: cache-volume
