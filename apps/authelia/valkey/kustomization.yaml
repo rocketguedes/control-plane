@@ -8,9 +8,9 @@ resources:
   - serviceaccount.yaml
 images:
   - name: docker.io/valkey/valkey
-    newTag: 9.2.1-alpine3.24 # {"$imagepolicy": "flux-system:valkey:tag"}
-    digest: sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66 # {"$imagepolicy": "flux-system:valkey:digest"}
+    newTag: 9.2.2-alpine3.25 # {"$imagepolicy": "flux-system:valkey:tag"}
+    digest: sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a # {"$imagepolicy": "flux-system:valkey:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: authelia
-      app.kubernetes.io/version: 9.2.1-alpine3.24 # {"$imagepolicy": "flux-system:valkey:tag"}
+      app.kubernetes.io/version: 9.2.2-alpine3.25 # {"$imagepolicy": "flux-system:valkey:tag"}
