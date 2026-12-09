@@ -17,6 +17,20 @@ spec:
     - matches:
         - path:
             type: PathPrefix
+            value: /metrics
+        - path:
+            type: PathPrefix
+            value: /health
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
+    - matches:
+        - path:
+            type: PathPrefix
             value: /
       backendRefs:
         - name: gatus
