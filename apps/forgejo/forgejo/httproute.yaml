@@ -14,6 +14,20 @@ spec:
   hostnames:
     - forge.guedescloud.com.br
   rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /metrics
+        - path:
+            type: PathPrefix
+            value: /api/healthz
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
     - backendRefs:
         - name: forgejo-http
           port: 3000
