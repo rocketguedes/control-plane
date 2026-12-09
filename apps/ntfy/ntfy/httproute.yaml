@@ -14,6 +14,17 @@ spec:
   hostnames:
     - push.guedescloud.com.br
   rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /v1/health
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
     - backendRefs:
         - name: ntfy-svc
           port: 8093
