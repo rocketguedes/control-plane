@@ -4,6 +4,13 @@ resources:
   - cnpg-1.30.2.yaml
 patches:
   - target:
+      kind: Namespace
+      name: cnpg-system
+    patch: |-
+      - op: add
+        path: /metadata/labels/pod-security.kubernetes.io~1enforce
+        value: restricted
+  - target:
       kind: Deployment
       name: cnpg-controller-manager
     patch: |-
