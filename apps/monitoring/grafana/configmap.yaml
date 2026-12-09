@@ -36,6 +36,7 @@ data:
   GF_DATABASE_USER: grafana
   GF_HELP_ENABLED: "false"
   GF_NEWS_NEWS_FEED_ENABLED: "false"
+  GF_PLUGINS_DISABLE_PLUGINS: cloudwatch,grafana-advisor-app,grafana-assistant-app,grafana-assistantonboarding-app,grafana-azure-monitor-datasource,grafana-exploretraces-app,grafana-lokiexplore-app,grafana-pathfinder-app,grafana-pyroscope-app,stackdriver
   GF_PLUGINS_PREINSTALL: victoriametrics-logs-datasource,canvas
   GF_SECURITY_COOKIE_SECURE: "true"
   GF_SECURITY_DISABLE_GRAVATAR: "true"
