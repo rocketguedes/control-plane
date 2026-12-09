@@ -85,6 +85,16 @@ spec:
             capabilities:
               drop:
                 - ALL
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - out=$(/usr/bin/supervisorctl -c /etc/supervisor/conf.d/supervisord.conf status queue-worker-default queue-worker-high queue-maintenance config-restart-listener); echo "$out" | grep -q RUNNING && ! echo "$out" | grep -qE 'FATAL|EXITED|STOPPED|BACKOFF|UNKNOWN'
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
       volumes:
         - name: app-temp-audio
           emptyDir: {}
