@@ -17,6 +17,23 @@ spec:
     - matches:
         - path:
             type: PathPrefix
+            value: /metrics
+        - path:
+            type: PathPrefix
+            value: /api/health
+        - path:
+            type: PathPrefix
+            value: /healthz
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
+    - matches:
+        - path:
+            type: PathPrefix
             value: /
       backendRefs:
         - name: grafana
