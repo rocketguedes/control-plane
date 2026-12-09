@@ -25,6 +25,12 @@ spec:
     reloader:
       reloadStrategy: annotations
       deployment:
+        containerSecurityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+              - ALL
         resources:
           requests:
             cpu: 10m
