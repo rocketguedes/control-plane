@@ -28,6 +28,7 @@ spec:
         prometheus.io/scrape: "true"
     spec:
       serviceAccountName: vector
+      automountServiceAccountToken: true
       enableServiceLinks: false
       securityContext:
         seccompProfile:
