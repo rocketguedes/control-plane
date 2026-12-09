@@ -10,7 +10,7 @@ resources:
 images:
   - name: codeberg.org/emersion/soju
     newTag: v0.11.1 # {"$imagepolicy": "flux-system:soju:tag"}
-    digest: sha256:c695fb996dce168fb39449415c7523b17189ed81b48c107d4728fc93fb30e799 # {"$imagepolicy": "flux-system:soju:digest"}
+    digest: sha256:88d369aaf914885ed8f9b53e055b11a98c5e1822c545a2d9de4232ea867a7e88 # {"$imagepolicy": "flux-system:soju:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 # {"$imagepolicy": "flux-system:busybox:digest"}
