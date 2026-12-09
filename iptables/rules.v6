@@ -18,13 +18,9 @@
 -A INPUT -p tcp -m tcp --tcp-flags FIN,SYN,RST,ACK SYN -m conntrack --ctstate NEW -j TCP
 -A TCP -p tcp -m tcp --dport 443 -m comment --comment "http protocol over TLS/SSL" -j ACCEPT
 -A TCP -p tcp -m tcp --dport 80 -m comment --comment "World Wide Web HTTP" -j ACCEPT
--A TCP -p tcp -m tcp --dport 5349 -m comment --comment "TURN over TLS" -j ACCEPT
 -A TCP -p tcp -m tcp --dport 7881 -m comment --comment "ICE/TCP" -j ACCEPT
--A UDP -p udp -m udp --dport 443 -m comment --comment "http protocol over TLS/SSL" -j ACCEPT
 -A UDP -p udp -m udp --dport 51820 -j ACCEPT
 -A UDP -p udp -m udp --dport 3478 -m comment --comment "Session Traversal Utilities for NAT (STUN) port" -j ACCEPT
--A UDP -p udp -m udp --dport 5349 -m comment --comment "TURN over DTLS" -j ACCEPT
 -A UDP -p udp -m udp --dport 7882 -m comment --comment "ICE/UDP Mux" -j ACCEPT
--A UDP -p udp -m udp --dport 5520 -m comment --comment "Hytale Server" -j ACCEPT
 COMMIT
 # Completed on Thu Nov  5 23:16:09 2026
