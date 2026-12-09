@@ -16,3 +16,6 @@ patches:
             memory: 64Mi
           limits:
             memory: 192Mi
+      - op: add
+        path: /spec/template/spec/containers/0/securityContext/readOnlyRootFilesystem
+        value: true
