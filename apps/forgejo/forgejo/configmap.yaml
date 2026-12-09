@@ -11,6 +11,8 @@ data:
   FORGEJO__ACTIONS__ENABLED: "false"
   FORGEJO__ADMIN__EXTERNAL_USER_DISABLE_FEATURES: manage_password
   FORGEJO__API__ENABLE_SWAGGER: "false"
+  FORGEJO__CACHE__ADAPTER: twoqueue
+  FORGEJO__CACHE__HOST: '{"size":1000,"recent_ratio":0.25,"ghost_ratio":0.5}'
   FORGEJO__CRON_0x2E_GIT_GC_REPOS__ENABLED: "true"
   FORGEJO__DATABASE__DB_TYPE: postgres
   FORGEJO__DATABASE__HOST: postgresql-rw.postgresql.svc.cluster.local:5432
