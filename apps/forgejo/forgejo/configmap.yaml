@@ -10,6 +10,7 @@ data:
   FORGEJO____APP_NAME: Forgejo
   FORGEJO__ACTIONS__ENABLED: "false"
   FORGEJO__ADMIN__EXTERNAL_USER_DISABLE_FEATURES: manage_password
+  FORGEJO__API__ENABLE_SWAGGER: "false"
   FORGEJO__CRON_0x2E_GIT_GC_REPOS__ENABLED: "true"
   FORGEJO__DATABASE__DB_TYPE: postgres
   FORGEJO__DATABASE__HOST: postgresql-rw.postgresql.svc.cluster.local:5432
