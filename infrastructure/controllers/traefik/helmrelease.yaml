@@ -23,6 +23,7 @@ spec:
     mode: enabled
   values:
     global:
+      aliasHeadersStrategy: delete
       checkNewVersion: false
     api:
       dashboard: false
