@@ -13,6 +13,12 @@ upstreams:
 
 connectIPVersion: dual
 
+customDNS:
+  customTTL: 1m
+  filterUnmappedTypes: true
+  mapping:
+    shield.guedescloud.com.br: 10.43.0.44,fd43::44
+
 conditional:
   mapping:
     cluster.local: 10.43.0.10,fd43::a

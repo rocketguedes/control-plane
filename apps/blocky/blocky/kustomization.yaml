@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: blocky
 resources:
   - deployment.yaml
+  - httproute.yaml
   - service.yaml
   - serviceaccount.yaml
 configMapGenerator:
