@@ -51,6 +51,7 @@ spec:
       spec:
         type: ClusterIP
         ipFamilyPolicy: PreferDualStack
+        clusterIP: 10.43.0.44
         clusterIPs:
           - 10.43.0.44
           - fd43::44
