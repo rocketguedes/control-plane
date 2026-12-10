@@ -1,0 +1,62 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: traefik
+spec:
+  interval: 15m0s
+  timeout: 5m0s
+  chartRef:
+    kind: OCIRepository
+    name: traefik
+  install:
+    crds: Skip
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 5m0s
+  upgrade:
+    crds: Skip
+    serverSideApply: enabled
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 5m0s
+  driftDetection:
+    mode: enabled
+  values:
+    global:
+      checkNewVersion: false
+    api:
+      dashboard: false
+    ingressClass:
+      enabled: false
+    deployment:
+      revisionHistoryLimit: 0
+      podAnnotations:
+        prometheus.io/path: /metrics
+        prometheus.io/port: "9100"
+        prometheus.io/scrape: "true"
+    providers:
+      kubernetesCRD:
+        enabled: false
+      kubernetesIngress:
+        enabled: false
+      kubernetesGateway:
+        enabled: true
+        statusAddress:
+          ip: "10.43.0.44"
+          service:
+            enabled: false
+    gateway:
+      enabled: false
+    service:
+      spec:
+        type: ClusterIP
+        ipFamilyPolicy: PreferDualStack
+        clusterIPs:
+          - 10.43.0.44
+          - fd43::44
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
