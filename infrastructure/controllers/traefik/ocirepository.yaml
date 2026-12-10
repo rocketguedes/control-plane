@@ -9,4 +9,4 @@ spec:
     operation: copy
   url: oci://ghcr.io/traefik/helm/traefik
   ref:
-    semver: "43.x"
+    semver: "42.x"
