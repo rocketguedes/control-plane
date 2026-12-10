@@ -13,12 +13,12 @@ configMapGenerator:
       - config.yaml
 images:
   - name: docker.io/livekit/livekit-server
-    newTag: v1.13.11 # {"$imagepolicy": "flux-system:livekit:tag"}
-    digest: sha256:25cd902de7cacbd5f1f779f6a6ac1eae20ba8f56b0935934ce6b0ab80d1e3d20 # {"$imagepolicy": "flux-system:livekit:digest"}
+    newTag: v1.14.0 # {"$imagepolicy": "flux-system:livekit:tag"}
+    digest: sha256:b0d5e14b41154c43a4b0128f58f82be2aa2ed1eaddbc4bb9aec2913b4fc23df2 # {"$imagepolicy": "flux-system:livekit:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: livekit
-      app.kubernetes.io/version: v1.13.11 # {"$imagepolicy": "flux-system:livekit:tag"}
+      app.kubernetes.io/version: v1.14.0 # {"$imagepolicy": "flux-system:livekit:tag"}
