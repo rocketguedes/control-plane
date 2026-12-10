@@ -1,0 +1,17 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: traefik-config
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: certificate-issuer
+    - name: traefik
+  interval: 1h0m0s
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: config-traefik
+  timeout: 2m0s
+  wait: true
