@@ -21,6 +21,7 @@ resources:
   - postgresql.yaml
   - reloader.yaml
   - soju.yaml
+  - traefik.yaml
   - vaultwarden.yaml
   - vector.yaml
   - woodpecker-ci.yaml
