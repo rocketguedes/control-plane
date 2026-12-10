@@ -83,6 +83,7 @@ spec:
             memory: 192Mi
     ipam:
       mode: kubernetes
+    ipv4NativeRoutingCIDR: 10.42.0.0/16
     ipv6:
       enabled: true
     ipv6NativeRoutingCIDR: fd42::/56
@@ -106,3 +107,4 @@ spec:
       limits:
         memory: 1536Mi
     rollOutCiliumPods: true
+    routingMode: native
