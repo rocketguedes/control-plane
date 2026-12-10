@@ -17,6 +17,7 @@ customDNS:
   customTTL: 1m
   filterUnmappedTypes: true
   mapping:
+    discover.guedescloud.com.br: 10.43.0.44,fd43::44
     id.guedescloud.com.br: 10.43.0.44,fd43::44
     shield.guedescloud.com.br: 10.43.0.44,fd43::44
 

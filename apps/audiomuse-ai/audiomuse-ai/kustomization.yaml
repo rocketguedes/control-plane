@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: audiomuse-ai
 resources:
   - configmap.yaml
+  - httproute.yaml
   - scaledobject.yaml
   - secret.yaml
   - service-audiomuse-ai-flask-headless.yaml

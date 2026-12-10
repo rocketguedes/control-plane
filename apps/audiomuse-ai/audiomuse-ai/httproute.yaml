@@ -8,9 +8,9 @@ metadata:
     app.kubernetes.io/component: flask
 spec:
   parentRefs:
-    - name: gateway
-      namespace: kube-system
-      port: 443
+    - name: traefik
+      namespace: traefik
+      sectionName: https
   hostnames:
     - discover.guedescloud.com.br
   rules:
