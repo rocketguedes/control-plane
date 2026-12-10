@@ -48,11 +48,6 @@ spec:
             enabled: false
     gateway:
       enabled: false
-    ports:
-      websecure:
-        http3:
-          enabled: true
-          advertisedPort: 443
     service:
       spec:
         type: ClusterIP
