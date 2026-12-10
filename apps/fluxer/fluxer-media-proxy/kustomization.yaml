@@ -8,12 +8,12 @@ resources:
   - service.yaml
 images:
   - name: ghcr.io/fluxerapp/fluxer-media-proxy
-    newTag: 2026.1203.43207 # {"$imagepolicy": "flux-system:fluxer-media-proxy:tag"}
-    digest: sha256:b26f18201af7fca65714fe733e7a8c932203ee8b85baa35d2818a50382bb3e54 # {"$imagepolicy": "flux-system:fluxer-media-proxy:digest"}
+    newTag: 2026.1208.100502 # {"$imagepolicy": "flux-system:fluxer-media-proxy:tag"}
+    digest: sha256:95a627d8f97119e126174b96b81d7b28df8c5ec3b6a4a973f7c3acf1bb9394fa # {"$imagepolicy": "flux-system:fluxer-media-proxy:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2026.1203.43207 # {"$imagepolicy": "flux-system:fluxer-media-proxy:tag"}
+      app.kubernetes.io/version: 2026.1208.100502 # {"$imagepolicy": "flux-system:fluxer-media-proxy:tag"}

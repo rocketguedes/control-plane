@@ -6,9 +6,9 @@ resources:
   - service.yaml
 images:
   - name: ghcr.io/fluxerapp/fluxer-static
-    newTag: 2026.1203.43151 # {"$imagepolicy": "flux-system:fluxer-static:tag"}
-    digest: sha256:2d04eeca1c68a8ade2af4bd0a5c975a022c2e38c7ac5ed2e752d5e35f7dca3e9 # {"$imagepolicy": "flux-system:fluxer-static:digest"}
+    newTag: 2026.1208.123947 # {"$imagepolicy": "flux-system:fluxer-static:tag"}
+    digest: sha256:5fc9f130e57c20f20e687cdf6625df96a07f58a57e155b3d17b146f5832d05ec # {"$imagepolicy": "flux-system:fluxer-static:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2026.1203.43151 # {"$imagepolicy": "flux-system:fluxer-static:tag"}
+      app.kubernetes.io/version: 2026.1208.123947 # {"$imagepolicy": "flux-system:fluxer-static:tag"}

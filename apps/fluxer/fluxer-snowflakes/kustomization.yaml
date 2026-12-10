@@ -10,12 +10,12 @@ resources:
   - statefulset.yaml
 images:
   - name: ghcr.io/fluxerapp/fluxer-snowflakes
-    newTag: 2026.1203.43158 # {"$imagepolicy": "flux-system:fluxer-snowflakes:tag"}
-    digest: sha256:a0416c86cd2e7b5621e87dfaff55dbac7337138e62185d69dfbaa46a74326af0 # {"$imagepolicy": "flux-system:fluxer-snowflakes:digest"}
+    newTag: 2026.1208.100522 # {"$imagepolicy": "flux-system:fluxer-snowflakes:tag"}
+    digest: sha256:aa07f0f4e26c36ade60fdb76bf975533699e6f83bf41135c374e24ec17b4eaa4 # {"$imagepolicy": "flux-system:fluxer-snowflakes:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2026.1203.43158 # {"$imagepolicy": "flux-system:fluxer-snowflakes:tag"}
+      app.kubernetes.io/version: 2026.1208.100522 # {"$imagepolicy": "flux-system:fluxer-snowflakes:tag"}
