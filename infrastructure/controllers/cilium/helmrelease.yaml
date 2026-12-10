@@ -51,6 +51,7 @@ spec:
           keepCapNetBindService: true
     gatewayAPI:
       enabled: true
+      enableAlpn: true
       hostNetwork:
         enabled: true
     hubble:
