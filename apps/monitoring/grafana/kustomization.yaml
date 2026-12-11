@@ -17,6 +17,7 @@ configMapGenerator:
       - dashboards/blocky-grafana.json
       - dashboards/gatus.json
       - dashboards/hytale-community.json
+      - dashboards/node-exporter-full.json
       - dashboards/ntfy-grafana.json
     options:
       labels:
