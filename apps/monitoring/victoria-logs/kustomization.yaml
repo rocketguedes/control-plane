@@ -7,9 +7,9 @@ resources:
   - statefulset.yaml
 images:
   - name: docker.io/victoriametrics/victoria-logs
-    newTag: v1.55.0 # {"$imagepolicy": "flux-system:victoria-logs:tag"}
-    digest: sha256:7bec543b83cbff641e4b568c6f28d8e9cd779e4eab3add9f8806c32af23ea1e1 # {"$imagepolicy": "flux-system:victoria-logs:digest"}
+    newTag: v1.56.0 # {"$imagepolicy": "flux-system:victoria-logs:tag"}
+    digest: sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673 # {"$imagepolicy": "flux-system:victoria-logs:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: monitoring
-      app.kubernetes.io/version: v1.55.0 # {"$imagepolicy": "flux-system:victoria-logs:tag"}
+      app.kubernetes.io/version: v1.56.0 # {"$imagepolicy": "flux-system:victoria-logs:tag"}
