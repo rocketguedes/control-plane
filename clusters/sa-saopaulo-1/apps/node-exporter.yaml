@@ -1,0 +1,44 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: node-exporter
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+  dependsOn:
+    - name: namespaces
+  interval: 1h0m0s
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: node-exporter
+    namespace: node-exporter
+  timeout: 2m0s
+  wait: true
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: node-exporter
+  namespace: flux-system
+spec:
+  image: quay.io/prometheus/node-exporter
+  interval: 1h
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: node-exporter
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: node-exporter
+  filterTags:
+    pattern: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+  digestReflectionPolicy: Always
+  interval: 1h
+  policy:
+    semver:
+      range: "1.x"
