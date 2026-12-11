@@ -17,6 +17,7 @@ resources:
   - microbin.yaml
   - monitoring.yaml
   - navidrome.yaml
+  - node-exporter.yaml
   - ntfy.yaml
   - postgresql.yaml
   - reloader.yaml
