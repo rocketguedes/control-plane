@@ -9,12 +9,12 @@ resources:
   - service.yaml
 images:
   - name: ghcr.io/fluxerapp/fluxer-gateway
-    newTag: 2026.1210.72652 # {"$imagepolicy": "flux-system:fluxer-gateway:tag"}
-    digest: sha256:3faf2f399c584bb00a5dc00e366ed700cece024cf50732d87ef964585edf6b1a # {"$imagepolicy": "flux-system:fluxer-gateway:digest"}
+    newTag: 2026.1211.21108 # {"$imagepolicy": "flux-system:fluxer-gateway:tag"}
+    digest: sha256:12ba2325559aca4ee64679a408e9e030e863da464e9ac3211d48bd5ace0f4a31 # {"$imagepolicy": "flux-system:fluxer-gateway:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2026.1210.72652 # {"$imagepolicy": "flux-system:fluxer-gateway:tag"}
+      app.kubernetes.io/version: 2026.1211.21108 # {"$imagepolicy": "flux-system:fluxer-gateway:tag"}
