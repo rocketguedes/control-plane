@@ -125,8 +125,12 @@ spec:
             failureThreshold: 3
       volumes:
         - name: dashboards
-          configMap:
-            name: dashboards
+          projected:
+            sources:
+              - configMap:
+                  name: dashboards
+              - configMap:
+                  name: node-exporter-full
         - name: grafana-pv
           persistentVolumeClaim:
             claimName: grafana-pvc

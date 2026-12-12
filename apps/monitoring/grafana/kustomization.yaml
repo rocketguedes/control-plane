@@ -16,9 +16,14 @@ configMapGenerator:
       - dashboards/blocky-grafana.json
       - dashboards/gatus.json
       - dashboards/hytale-community.json
-      - dashboards/node-exporter-full.json
       - dashboards/ntfy-grafana.json
       - dashboards/victoriametrics.json
+    options:
+      labels:
+        kustomize.toolkit.fluxcd.io/substitute: disabled
+  - name: node-exporter-full
+    files:
+      - dashboards/node-exporter-full.json
     options:
       labels:
         kustomize.toolkit.fluxcd.io/substitute: disabled
