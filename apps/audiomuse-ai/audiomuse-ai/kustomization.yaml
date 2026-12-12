@@ -15,12 +15,12 @@ resources:
   - triggerauthentication.yaml
 images:
   - name: ghcr.io/neptunehub/audiomuse-ai
-    newTag: 3.8.1 # {"$imagepolicy": "flux-system:audiomuse-ai:tag"}
-    digest: sha256:73f00c8dab651f6246fb13179d703d36184bb7ca9e404ec29da4b9417644f4f5 # {"$imagepolicy": "flux-system:audiomuse-ai:digest"}
+    newTag: 3.8.2 # {"$imagepolicy": "flux-system:audiomuse-ai:tag"}
+    digest: sha256:9b4dae0e9ecc02f7130e9f7b7d2e255db4c3473e2d07da4badc95df4b8833322 # {"$imagepolicy": "flux-system:audiomuse-ai:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: audiomuse-ai
-      app.kubernetes.io/version: 3.8.1 # {"$imagepolicy": "flux-system:audiomuse-ai:tag"}
+      app.kubernetes.io/version: 3.8.2 # {"$imagepolicy": "flux-system:audiomuse-ai:tag"}
