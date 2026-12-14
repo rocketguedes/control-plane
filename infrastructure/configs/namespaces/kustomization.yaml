@@ -14,7 +14,6 @@ resources:
   - headscale.yaml
   - livekit.yaml
   - lldap.yaml
-  - microbin.yaml
   - monitoring.yaml
   - navidrome.yaml
   - node-exporter.yaml
