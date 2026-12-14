@@ -1,3 +1,15 @@
+locals {
+  public_subdomains = toset([
+    "accounts",
+    "chat",
+    "ci",
+    "connect",
+    "forge",
+    "push",
+    "rtc",
+  ])
+}
+
 resource "cloudflare_dns_record" "terraform_managed_resource_95c2e3c0e8e56e3f9d3f588dbde17ac4_0" {
   content  = "163.176.153.241"
   name     = "guedescloud.com.br"
@@ -20,9 +32,11 @@ resource "cloudflare_dns_record" "terraform_managed_resource_7646d9414ee5d880dfc
   settings = {}
 }
 
-resource "cloudflare_dns_record" "terraform_managed_resource_d5f00c6c35092e8dbeb5532f62b9da00_2" {
+resource "cloudflare_dns_record" "public_subdomains" {
+  for_each = local.public_subdomains
+
   content = "guedescloud.com.br"
-  name    = "*.guedescloud.com.br"
+  name    = "${each.key}.guedescloud.com.br"
   proxied = false
   tags    = []
   ttl     = 1
