@@ -2,5 +2,14 @@
   "name": "admin"
 }
 {
+  "name": "chat"
+}
+{
+  "name": "forge"
+}
+{
   "name": "grafanaadmin"
+}
+{
+  "name": "vpn"
 }

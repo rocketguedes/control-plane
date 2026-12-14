@@ -9,7 +9,10 @@
   "weserv_avatar": "false",
   "groups": [
     "admin",
-    "grafanaadmin"
+    "chat",
+    "forge",
+    "grafanaadmin",
+    "vpn"
   ],
   "sops": {
     "age": [
@@ -19,8 +22,8 @@
       }
     ],
     "encrypted_regex": "^(password)$",
-    "lastmodified": "2026-08-23T13:34:14Z",
-    "mac": "ENC[AES256_GCM,data:2uWARsHWF/0oqYkjhAcWXCXrqZ6RhbZAFnCaf6/SaJLSRhEsqOsL66A1DlODvaUFahE/VgamAI+/NOyVmgydJM74B1zJvwB23sboavHpHRybBTC9LwjxdfdbKrQ1FGUWzM/S2mSXH5gndsmDGsXkE6ZsNOKLvouRD6/PlQ96Blw=,iv:SPVy5vXsc5PLifjNwFym3ZrJpDts7U0OSzBpNG3HSjw=,tag:lpJ/2nVk86qdRSOdr0/AHQ==,type:str]",
+    "lastmodified": "2026-12-14T05:36:31Z",
+    "mac": "ENC[AES256_GCM,data:O/r7BsnXnfAz8ikxs4qUDLoFHcxmZyZqpqKpk0WTglw0aY1bqLzWS25TR1rVMxc5G13nYtUEZz5w1itmEyWr0lxaSFxA9/G3R1N88Zxv8dldou956mRqzd5y4sT3O6vf04BuQAxR13Rjxs4SmDSbzmZ5pApRqeDVuIpVHLTy5yc=,iv:pECSn1kNuYOQ6kuR6uy3FoBtdnBvMvaxHkC0p0hmeKo=,tag:YbeJwrzKvfVwm2LWVV9XUg==,type:str]",
     "version": "3.13.3"
   }
 }
