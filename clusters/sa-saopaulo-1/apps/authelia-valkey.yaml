@@ -5,6 +5,8 @@ metadata:
   name: authelia-valkey
   namespace: flux-system
 spec:
+  decryption:
+    provider: sops
   dependsOn:
     - name: namespaces
   interval: 1h0m0s
