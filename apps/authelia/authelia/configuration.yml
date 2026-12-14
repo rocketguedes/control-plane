@@ -39,6 +39,7 @@ session:
   redis:
     host: "valkey.authelia.svc.cluster.local"
     port: 6379
+    password: '{{ secret "/app/secrets/REDIS_PASSWORD" }}'
 storage:
   encryption_key: '{{ secret "/app/secrets/STORAGE_ENCRYPTION_KEY" }}'
   postgres:

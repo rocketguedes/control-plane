@@ -44,7 +44,14 @@ spec:
             - 50mb
             - --maxmemory-policy
             - allkeys-lru
+            - --requirepass
+            - $(REDISCLI_AUTH)
           env:
+            - name: REDISCLI_AUTH
+              valueFrom:
+                secretKeyRef:
+                  name: valkey
+                  key: AUTHELIA_SESSION_REDIS_PASSWORD
             - name: VALKEY_LOG_LEVEL
               value: notice
           ports:
@@ -69,8 +76,9 @@ spec:
           startupProbe:
             exec:
               command:
-                - valkey-cli
-                - ping
+                - sh
+                - -c
+                - valkey-cli ping | grep -q PONG
             initialDelaySeconds: 2
             periodSeconds: 5
             timeoutSeconds: 10
@@ -78,16 +86,18 @@ spec:
           livenessProbe:
             exec:
               command:
-                - valkey-cli
-                - ping
+                - sh
+                - -c
+                - valkey-cli ping | grep -q PONG
             periodSeconds: 30
             timeoutSeconds: 10
             failureThreshold: 3
           readinessProbe:
             exec:
               command:
-                - valkey-cli
-                - ping
+                - sh
+                - -c
+                - valkey-cli ping | grep -q PONG
             periodSeconds: 15
             timeoutSeconds: 10
             failureThreshold: 3

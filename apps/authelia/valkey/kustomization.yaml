@@ -4,6 +4,7 @@ namespace: authelia
 resources:
   - deployment.yaml
   - persistentvolumeclaim.yaml
+  - secret.yaml
   - service.yaml
   - serviceaccount.yaml
 images:
