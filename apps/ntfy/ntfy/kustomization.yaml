@@ -19,7 +19,7 @@ images:
     digest: sha256:921f9adcb8687d2e72904519b572f7dafdcba51fc37984d0df5466c88ec15559 # {"$imagepolicy": "flux-system:ntfy:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
-    digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 # {"$imagepolicy": "flux-system:busybox:digest"}
+    digest: sha256:2d0d9169fc0a3269ef05f24de738404f8dea709fa115a63d6c24190d6a452082 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: ntfy
