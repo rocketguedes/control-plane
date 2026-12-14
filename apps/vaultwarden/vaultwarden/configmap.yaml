@@ -9,6 +9,7 @@ metadata:
 data:
   DOMAIN: https://wallet.guedescloud.com.br
   EMAIL_CHANGE_ALLOWED: "false"
+  INVITATIONS_ALLOWED: "false"
   IP_HEADER: X-Forwarded-For
   PUSH_ENABLED: "true"
   ROCKET_ADDRESS: "::"
