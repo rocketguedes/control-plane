@@ -55,6 +55,19 @@ spec:
       hostNetwork:
         enabled: true
     hubble:
+      redact:
+        enabled: true
+        http:
+          urlQuery: true
+          headers:
+            allow:
+              - User-Agent
+              - Content-Type
+              - Content-Length
+              - Host
+              - Accept
+              - X-Forwarded-For
+              - X-Envoy-External-Address
       ui:
         enabled: true
         rollOutPods: true
