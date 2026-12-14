@@ -7,9 +7,9 @@ metadata:
     app.kubernetes.io/instance: headlamp
 spec:
   parentRefs:
-    - name: gateway
-      namespace: kube-system
-      port: 443
+    - name: traefik
+      namespace: traefik
+      sectionName: https
   hostnames:
     - console.guedescloud.com.br
   rules:
