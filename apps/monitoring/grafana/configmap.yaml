@@ -12,6 +12,7 @@ data:
   GF_ANALYTICS_FEEDBACK_LINKS_ENABLED: "false"
   GF_ANALYTICS_REPORTING_ENABLED: "false"
   GF_AUTH_ANONYMOUS_HIDE_VERSION: "true"
+  GF_AUTH_BASIC_ENABLED: "false"
   GF_AUTH_DISABLE_LOGIN_FORM: "true"
   GF_AUTH_GENERIC_OAUTH_ALLOW_ASSIGN_GRAFANA_ADMIN: "true"
   GF_AUTH_GENERIC_OAUTH_API_URL: https://accounts.guedescloud.com.br/api/oidc/userinfo
@@ -24,6 +25,7 @@ data:
   GF_AUTH_GENERIC_OAUTH_NAME_ATTRIBUTE_PATH: name
   GF_AUTH_GENERIC_OAUTH_NAME: Authelia
   GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: contains(groups[*], 'grafanaadmin') && 'GrafanaAdmin' || contains(groups[*], 'admin') && 'Admin' || contains(groups[*], 'editor') && 'Editor' || 'Viewer'
+  GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_STRICT: "true"
   GF_AUTH_GENERIC_OAUTH_SCOPES: openid email profile groups
   GF_AUTH_GENERIC_OAUTH_SIGNOUT_REDIRECT_URL: https://accounts.guedescloud.com.br/logout?rd=https://monitoring.guedescloud.com.br/
   GF_AUTH_GENERIC_OAUTH_TOKEN_URL: https://accounts.guedescloud.com.br/api/oidc/token
@@ -39,11 +41,14 @@ data:
   GF_PLUGINS_DISABLE_PLUGINS: cloudwatch,grafana-advisor-app,grafana-assistant-app,grafana-assistantonboarding-app,grafana-azure-monitor-datasource,grafana-exploretraces-app,grafana-lokiexplore-app,grafana-pathfinder-app,grafana-pyroscope-app,stackdriver
   GF_PLUGINS_PLUGIN_ADMIN_ENABLED: "false"
   GF_PLUGINS_PREINSTALL: victoriametrics-logs-datasource,canvas
+  GF_PUBLIC_DASHBOARDS_ENABLED: "false"
   GF_SECURITY_COOKIE_SECURE: "true"
   GF_SECURITY_DISABLE_GRAVATAR: "true"
+  GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
   GF_SERVER_DOMAIN: monitoring.guedescloud.com.br
   GF_SERVER_ENFORCE_DOMAIN: "true"
   GF_SERVER_ROOT_URL: https://monitoring.guedescloud.com.br/
+  GF_SNAPSHOTS_ENABLED: "false"
   GF_SNAPSHOTS_EXTERNAL_ENABLED: "false"
   GF_SUPPORT_BUNDLES_ENABLED: "false"
   GF_USERS_ALLOW_ORG_CREATE: "false"
