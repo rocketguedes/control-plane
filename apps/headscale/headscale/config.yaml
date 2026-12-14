@@ -390,7 +390,7 @@ oidc:
 #   # The OIDC scopes to use, defaults to "openid", "profile" and "email".
 #   # Custom scopes can be configured as needed, be sure to always include the
 #   # required "openid" scope.
-  scope: ["openid", "profile", "email"]
+  scope: ["openid", "profile", "email", "groups"]
 #
 #   # Only verified email addresses are synchronized to the user profile by
 #   # default. Unverified emails may be allowed in case an identity provider
@@ -413,8 +413,8 @@ oidc:
 #
 #   # Only accept users which are members of at least one group in the
 #   # allowed_groups list.
-#   allowed_groups:
-#     - /headscale
+  allowed_groups:
+    - "vpn"
 #
 #   # Optional: PKCE (Proof Key for Code Exchange) configuration
 #   # PKCE adds an additional layer of security to the OAuth 2.0 authorization code flow
