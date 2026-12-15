@@ -9,9 +9,9 @@ resources:
   - statefulset.yaml
 images:
   - name: docker.io/library/nats
-    newTag: 2.14.10-alpine # {"$imagepolicy": "flux-system:nats:tag"}
-    digest: sha256:311da47e2f31c26e99c623cd78d486a1e8ab039c49b32652770bb91a4f70512e # {"$imagepolicy": "flux-system:nats:digest"}
+    newTag: 2.14.11-alpine # {"$imagepolicy": "flux-system:nats:tag"}
+    digest: sha256:bbfc32a05f344e69c7c59b1ddd97e32aecef98a5830f7150391c7fc24e0d9b95 # {"$imagepolicy": "flux-system:nats:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2.14.10-alpine # {"$imagepolicy": "flux-system:nats:tag"}
+      app.kubernetes.io/version: 2.14.11-alpine # {"$imagepolicy": "flux-system:nats:tag"}
