@@ -37,6 +37,7 @@ blocking:
     referral:
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/blocklist-referral-onlydomains.txt
     trackers:
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.apple.txt
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.tiktok.extended.txt
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.winoffice.txt
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.samsung.txt
