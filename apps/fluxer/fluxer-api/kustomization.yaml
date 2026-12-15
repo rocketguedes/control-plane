@@ -13,7 +13,7 @@ images:
     digest: sha256:566e28acde8a4709d9cee6158bf4e0f52fd7bec9cec46fb8d58e969d41150cc4 # {"$imagepolicy": "flux-system:fluxer-api:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
-    digest: sha256:2d0d9169fc0a3269ef05f24de738404f8dea709fa115a63d6c24190d6a452082 # {"$imagepolicy": "flux-system:busybox:digest"}
+    digest: sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5 # {"$imagepolicy": "flux-system:busybox:digest"}
   - name: ghcr.io/maxmind/geoipupdate
     newTag: v8.0.0 # {"$imagepolicy": "flux-system:geoipupdate:tag"}
     digest: sha256:51e70dd6f16cd3e4d845ac02d09940b10772a75b9d741427d235a78570923c1d # {"$imagepolicy": "flux-system:geoipupdate:digest"}
