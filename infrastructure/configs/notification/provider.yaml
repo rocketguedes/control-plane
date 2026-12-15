@@ -16,6 +16,6 @@ metadata:
   namespace: flux-system
 spec:
   type: generic
-  address: https://push.guedescloud.com.br/flux-alerts
+  address: http://ntfy-svc.ntfy.svc.cluster.local:8093/flux-alerts
   secretRef:
     name: ntfy-headers
