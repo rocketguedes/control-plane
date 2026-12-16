@@ -79,5 +79,5 @@ ports:
 
 log:
   level: info
-  format: text
+  format: json
   timestamp: true
