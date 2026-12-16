@@ -10,7 +10,7 @@ resources:
 images:
   - name: docker.io/library/nats
     newTag: 2.14.11-alpine # {"$imagepolicy": "flux-system:nats:tag"}
-    digest: sha256:bbfc32a05f344e69c7c59b1ddd97e32aecef98a5830f7150391c7fc24e0d9b95 # {"$imagepolicy": "flux-system:nats:digest"}
+    digest: sha256:0f4bace6d587dd16ee560dfcf1be13b93168747b9ed98af09227c6f2ebe5346a # {"$imagepolicy": "flux-system:nats:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
