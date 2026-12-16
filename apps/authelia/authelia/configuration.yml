@@ -123,13 +123,16 @@ identity_providers:
           - "profile"
           - "email"
           - "groups"
+          - "offline_access"
         claims_policy: "default"
         grant_types:
           - "authorization_code"
+          - "refresh_token"
         response_types:
           - "code"
         authorization_policy: "admin_only"
-        consent_mode: "implicit"
+        consent_mode: "auto"
+        pre_configured_consent_duration: "1 year"
         require_pkce: true
         token_endpoint_auth_method: "none"
       - client_id: "grafana"

@@ -84,8 +84,6 @@ spec:
           envFrom:
             - configMapRef:
                 name: headlamp
-            - secretRef:
-                name: oidc
           ports:
             - name: http
               containerPort: 4466
