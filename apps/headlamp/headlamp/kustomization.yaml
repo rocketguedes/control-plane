@@ -18,7 +18,7 @@ images:
     digest: sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75 # {"$imagepolicy": "flux-system:headlamp:digest"}
   - name: docker.io/library/node
     newTag: 26.15.0-alpine # {"$imagepolicy": "flux-system:node:tag"}
-    digest: sha256:6316205c61940e2821a5baabed2268a84599ab9e14b220781104dcadc62eae84 # {"$imagepolicy": "flux-system:node:digest"}
+    digest: sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3 # {"$imagepolicy": "flux-system:node:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: headlamp
