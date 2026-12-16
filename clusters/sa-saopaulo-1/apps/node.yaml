@@ -1,0 +1,28 @@
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: node
+  namespace: flux-system
+spec:
+  image: docker.io/library/node
+  interval: 1h
+  secretRef:
+    name: regcred
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: node
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: node
+  filterTags:
+    pattern: '^(?P<version>[0-9]+\.[0-9]+\.[0-9]+)-alpine$'
+    extract: "$version"
+  digestReflectionPolicy: Always
+  interval: 1h
+  policy:
+    semver:
+      range: "26.x"

@@ -32,21 +32,39 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       initContainers:
-        - name: headlamp-plugin-flux
-          image: ghcr.io/headlamp-k8s/headlamp-plugin-flux
+        - name: headlamp-plugin
+          image: docker.io/library/node
           command:
-            - /bin/sh
-            - -c
-            - cp -r /plugins/* /headlamp/plugins/
+            - npx
+          args:
+            - --yes
+            - "@headlamp-k8s/pluginctl@0.2.0"
+            - install
+            - --config
+            - /config/plugins.yaml
+            - --folderName
+            - /headlamp/plugins
+          env:
+            - name: HOME
+              value: /tmp
+            - name: NPM_CONFIG_CACHE
+              value: /tmp/npm-cache
+            - name: NPM_CONFIG_USERCONFIG
+              value: /tmp/npm-userconfig
           volumeMounts:
-            - name: headlamp-plugins
+            - name: plugins-dir
               mountPath: /headlamp/plugins
+            - name: plugin-config
+              mountPath: /config
+              readOnly: true
+            - name: headlamp-tmp
+              mountPath: /tmp
           resources:
             requests:
               cpu: 10m
-              memory: 16Mi
-            limits:
               memory: 64Mi
+            limits:
+              memory: 256Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -66,7 +84,7 @@ spec:
               containerPort: 4466
               protocol: TCP
           volumeMounts:
-            - name: headlamp-plugins
+            - name: plugins-dir
               mountPath: /headlamp/plugins
               readOnly: true
             - name: headlamp-tmp
@@ -109,7 +127,10 @@ spec:
             timeoutSeconds: 3
             failureThreshold: 3
       volumes:
-        - name: headlamp-plugins
+        - name: plugins-dir
           emptyDir: {}
+        - name: plugin-config
+          configMap:
+            name: plugin-config
         - name: headlamp-tmp
           emptyDir: {}

@@ -44,30 +44,3 @@ spec:
   policy:
     semver:
       range: "0.x"
----
-apiVersion: image.toolkit.fluxcd.io/v1
-kind: ImageRepository
-metadata:
-  name: headlamp-plugin-flux
-  namespace: flux-system
-spec:
-  image: ghcr.io/headlamp-k8s/headlamp-plugin-flux
-  interval: 1h
-  secretRef:
-    name: regcred
----
-apiVersion: image.toolkit.fluxcd.io/v1
-kind: ImagePolicy
-metadata:
-  name: headlamp-plugin-flux
-  namespace: flux-system
-spec:
-  imageRepositoryRef:
-    name: headlamp-plugin-flux
-  filterTags:
-    pattern: '^v[0-9]+\.[0-9]+\.[0-9]+$'
-  digestReflectionPolicy: Always
-  interval: 1h
-  policy:
-    semver:
-      range: "0.x"
