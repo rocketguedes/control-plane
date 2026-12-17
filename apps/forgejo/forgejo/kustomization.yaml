@@ -15,12 +15,12 @@ configMapGenerator:
       - configure_forgejo.sh
 images:
   - name: code.forgejo.org/forgejo/forgejo
-    newTag: 17.0.3-rootless # {"$imagepolicy": "flux-system:forgejo:tag"}
-    digest: sha256:e35dcbe7539384afe5e90c42bb2a59c03763cfd971c0e4c46691638fc9415bcd # {"$imagepolicy": "flux-system:forgejo:digest"}
+    newTag: 17.0.4-rootless # {"$imagepolicy": "flux-system:forgejo:tag"}
+    digest: sha256:c983feb402213102f5e07dc75df515722ec6f43dc4bef2416cee34d49a699cf7 # {"$imagepolicy": "flux-system:forgejo:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: forgejo
-      app.kubernetes.io/version: 17.0.3-rootless # {"$imagepolicy": "flux-system:forgejo:tag"}
+      app.kubernetes.io/version: 17.0.4-rootless # {"$imagepolicy": "flux-system:forgejo:tag"}
