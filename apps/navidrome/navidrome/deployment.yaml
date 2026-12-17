@@ -72,6 +72,10 @@ spec:
 
               fetch_plugin "audiomuseai" "$PLUGINS_AUDIOMUSEAI_SHA256" "https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin/releases/download/${PLUGINS_AUDIOMUSEAI_VERSION}/audiomuseai.ndp"
 
+              # `navidrome plugin` subcommands open SQLite directly without running
+              # schema migrations (`db.Init`), so on a fresh /data directory they fail
+              # with missing tables. `artwork status` calls `db.Init` safely and
+              # initializes navidrome.db before plugin rescan/edit/enable run.
               if [ ! -f /data/navidrome.db ]; then
                 navidrome --nobanner artwork status
               fi
