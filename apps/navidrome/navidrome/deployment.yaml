@@ -48,35 +48,29 @@ spec:
               set -eu
 
               mkdir -p /data/plugins
+              trap 'rm -f /data/plugins/*.tmp.ndp' EXIT
 
               fetch_plugin() {
                 local name=$1
-                local version=$2
-                local checksum=$3
-                local url=$4
+                local checksum=$2
+                local url=$3
 
                 local target="/data/plugins/${name}.ndp"
-                local version_file="${target}.version"
                 local tmp="${target}.tmp.ndp"
 
-                if [ -f "$target" ] && [ "$(cat "$version_file" 2>/dev/null)" = "$version" ]; then
+                if [ -f "$target" ] && echo "${checksum}  ${target}" | sha256sum -c -s; then
                   return 0
                 fi
-
-                trap 'rm -f "$tmp"' EXIT
 
                 wget -qO "$tmp" "$url"
                 echo "${checksum}  ${tmp}" | sha256sum -c -s
                 navidrome --nobanner plugin validate "$tmp"
                 mv "$tmp" "$target"
-                echo "$version" >"$version_file"
-
-                trap - EXIT
               }
 
-              fetch_plugin "apple-music" "$PLUGINS_APPLE_MUSIC_VERSION" "$PLUGINS_APPLE_MUSIC_SHA256" "https://github.com/navidrome/apple-music-plugin/releases/download/${PLUGINS_APPLE_MUSIC_VERSION}/apple-music.ndp"
+              fetch_plugin "apple-music" "$PLUGINS_APPLE_MUSIC_SHA256" "https://github.com/navidrome/apple-music-plugin/releases/download/${PLUGINS_APPLE_MUSIC_VERSION}/apple-music.ndp"
 
-              fetch_plugin "audiomuseai" "$PLUGINS_AUDIOMUSEAI_VERSION" "$PLUGINS_AUDIOMUSEAI_SHA256" "https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin/releases/download/${PLUGINS_AUDIOMUSEAI_VERSION}/audiomuseai.ndp"
+              fetch_plugin "audiomuseai" "$PLUGINS_AUDIOMUSEAI_SHA256" "https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin/releases/download/${PLUGINS_AUDIOMUSEAI_VERSION}/audiomuseai.ndp"
 
               if [ ! -f /data/navidrome.db ]; then
                 navidrome --nobanner artwork status
