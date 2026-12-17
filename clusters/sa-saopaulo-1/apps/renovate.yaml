@@ -1,0 +1,46 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: renovate
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+  dependsOn:
+    - name: namespaces
+  interval: 1h0m0s
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: renovate
+    namespace: renovate
+  timeout: 2m0s
+  wait: true
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: renovate
+  namespace: flux-system
+spec:
+  image: ghcr.io/renovatebot/renovate
+  interval: 1h
+  secretRef:
+    name: regcred
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: renovate
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: renovate
+  filterTags:
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+  digestReflectionPolicy: Always
+  interval: 1h
+  policy:
+    semver:
+      range: "45.x"

@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: renovate
+resources:
+  - configmap.yaml
+  - cronjob.yaml
+  - secret.yaml
+  - serviceaccount.yaml
+images:
+  - name: ghcr.io/renovatebot/renovate
+    newTag: 45.39.1 # {"$imagepolicy": "flux-system:renovate:tag"}
+    digest: sha256:5e7453bef0817962fcd2043a2f7a898bd21c182974b1f079708df7b01ad69141 # {"$imagepolicy": "flux-system:renovate:digest"}
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: renovate
+      app.kubernetes.io/version: 45.39.1 # {"$imagepolicy": "flux-system:renovate:tag"}
