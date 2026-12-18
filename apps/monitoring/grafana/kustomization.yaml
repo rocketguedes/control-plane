@@ -15,7 +15,7 @@ configMapGenerator:
       - dashboards/14205_rev1.json
       - dashboards/blocky-grafana.json
       - dashboards/gatus.json
-      - dashboards/hytale-community.json
+      - dashboards/hytale.json
       - dashboards/ntfy-grafana.json
       - dashboards/victoriametrics.json
     options:
