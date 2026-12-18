@@ -94,7 +94,7 @@ resource "cloudflare_dns_record" "terraform_managed_resource_e8f5ffab1804df5673e
 }
 
 resource "cloudflare_dns_record" "terraform_managed_resource_45e132348b1dad9010c6c23aca07253a_9" {
-  content  = "\"09a76fde160a6cae26420c65668add52ff8c8bfeb9064a4066a7de2ae3373b8e\""
+  content  = "\"ec32cebd6b750cf3ca1fea00ab3511bbfe227af414cf547d93d3ee9810bf89df\""
   name     = "hytale-server-verification.guedescloud.com.br"
   proxied  = false
   tags     = []
@@ -102,4 +102,39 @@ resource "cloudflare_dns_record" "terraform_managed_resource_45e132348b1dad9010c
   type     = "TXT"
   zone_id  = var.zone_id
   settings = {}
+}
+
+resource "cloudflare_dns_record" "hytale_play" {
+  for_each = {
+    A    = "163.176.153.241"
+    AAAA = "2603:c021:c00d:5900:0:7470:66db:a442"
+  }
+
+  content  = each.value
+  name     = "play.guedescloud.com.br"
+  proxied  = false
+  tags     = []
+  ttl      = 1
+  type     = each.key
+  zone_id  = var.zone_id
+  settings = {}
+}
+
+resource "cloudflare_dns_record" "hytale_srv" {
+  depends_on = [cloudflare_dns_record.hytale_play]
+
+  name    = "_hytale._udp.play.guedescloud.com.br"
+  ttl     = 1
+  type    = "SRV"
+  zone_id = var.zone_id
+  data = {
+    priority = 0
+    weight   = 5
+    port     = 5520
+    target   = "play.guedescloud.com.br"
+  }
+
+  lifecycle {
+    ignore_changes = [priority]
+  }
 }
