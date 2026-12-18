@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hytale
+  labels:
+    app.kubernetes.io/name: hytale
+    app.kubernetes.io/instance: hytale
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 32Gi
+  storageClassName: ""
+  volumeName: hytale

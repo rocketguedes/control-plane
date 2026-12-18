@@ -1,0 +1,19 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: hytale
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+  dependsOn:
+    - name: namespaces
+  interval: 1h0m0s
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: hytale
+    namespace: hytale
+  timeout: 2m0s
+  wait: true

@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hytale
+  labels:
+    app.kubernetes.io/name: hytale
+    app.kubernetes.io/instance: hytale
+  annotations:
+    prometheus.io/path: /ApexHosting/PrometheusExporter/metrics
+    prometheus.io/port: "5523"
+    prometheus.io/scrape: "true"
+spec:
+  ipFamilyPolicy: PreferDualStack
+  selector:
+    app.kubernetes.io/name: hytale
+    app.kubernetes.io/instance: hytale
+  ports:
+    - name: game
+      protocol: UDP
+      port: 5520
+      targetPort: game
+    - name: metrics
+      protocol: TCP
+      port: 5523
+      targetPort: metrics
