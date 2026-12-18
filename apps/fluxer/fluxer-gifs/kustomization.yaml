@@ -10,12 +10,12 @@ resources:
   - statefulset.yaml
 images:
   - name: ghcr.io/fluxerapp/fluxer-gifs
-    newTag: 2026.1208.100459 # {"$imagepolicy": "flux-system:fluxer-gifs:tag"}
-    digest: sha256:acb9f4e9635bdcd2f24880f76eaef941ce5e661f94739a1e91d3746f14c358bd # {"$imagepolicy": "flux-system:fluxer-gifs:digest"}
+    newTag: 2026.1212.212229 # {"$imagepolicy": "flux-system:fluxer-gifs:tag"}
+    digest: sha256:8405bfb88b9e7cf1d623668eb6f20fd18bef6d0e348db367754be28aa0fd0592 # {"$imagepolicy": "flux-system:fluxer-gifs:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2026.1208.100459 # {"$imagepolicy": "flux-system:fluxer-gifs:tag"}
+      app.kubernetes.io/version: 2026.1212.212229 # {"$imagepolicy": "flux-system:fluxer-gifs:tag"}
