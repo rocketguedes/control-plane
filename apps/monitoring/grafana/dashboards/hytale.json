@@ -32,7 +32,7 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
+        "w": 3,
         "x": 0,
         "y": 0
       },
@@ -42,7 +42,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(hytale_players_online{server=\"community\"}) or vector(0)",
+          "expr": "sum(hytale_players_online{${server:raw}}) or vector(0)",
           "instant": true,
           "legendFormat": "Online",
           "refId": "A"
@@ -98,7 +98,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 4,
+        "x": 3,
         "y": 0
       },
       "targets": [
@@ -107,10 +107,81 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "avg(hytale_world_tps_avg{server=\"community\", period=\"60\"})",
+          "expr": "avg(hytale_world_tps_avg{${server:raw}, period=\"60\"})",
           "instant": true,
           "legendFormat": "Avg TPS",
           "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "max": 30,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#E02F44",
+                "value": null
+              },
+              {
+                "color": "#E5A00D",
+                "value": 20
+              },
+              {
+                "color": "#56A64B",
+                "value": 28
+              }
+            ]
+          },
+          "unit": "suffix: TPS"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 21,
+      "title": "Worst TPS (5m)",
+      "description": "Uses hytale_world_tps_max because HytaleMetricsCollector calculates TPS from max tick delta (worst tick = lowest TPS).",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 7,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(hytale_world_tps_max{${server:raw}, period=\"300\"})",
+          "legendFormat": "Worst TPS",
+          "refId": "A",
+          "instant": true
         }
       ],
       "fieldConfig": {
@@ -167,8 +238,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 8,
+        "w": 3,
+        "x": 11,
         "y": 0
       },
       "targets": [
@@ -177,7 +248,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(hytale_entities_active{server=\"community\"})",
+          "expr": "sum(hytale_entities_active{${server:raw}})",
           "instant": true,
           "legendFormat": "Entities",
           "refId": "A"
@@ -210,7 +281,7 @@
     },
     {
       "id": 4,
-      "title": "Loaded Chunks",
+      "title": "Active Chunks",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -218,8 +289,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 12,
+        "w": 3,
+        "x": 14,
         "y": 0
       },
       "targets": [
@@ -228,7 +299,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(hytale_chunks_active{server=\"community\"})",
+          "expr": "sum(hytale_chunks_active{${server:raw}})",
           "instant": true,
           "legendFormat": "Chunks",
           "refId": "A"
@@ -269,8 +340,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 16,
+        "w": 3,
+        "x": 17,
         "y": 0
       },
       "targets": [
@@ -279,7 +350,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hytale_server_max_view_radius{server=\"community\"}",
+          "expr": "hytale_server_max_view_radius{${server:raw}}",
           "instant": true,
           "legendFormat": "Chunks",
           "refId": "A"
@@ -330,7 +401,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "time() - process_start_time_seconds{server=\"community\"}",
+          "expr": "time() - process_start_time_seconds{${server:raw}}",
           "instant": true,
           "legendFormat": "Uptime",
           "refId": "A"
@@ -375,7 +446,7 @@
     },
     {
       "id": 7,
-      "title": "World TPS (Average & Minimum)",
+      "title": "World TPS (Average, Worst Tick & Target)",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -393,7 +464,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hytale_world_tps_avg{server=\"community\", period=\"10\"}",
+          "expr": "hytale_world_tps_avg{${server:raw}, period=\"10\"}",
           "legendFormat": "{{world}} - 10s Avg",
           "refId": "A"
         },
@@ -402,8 +473,8 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hytale_world_tps_min{server=\"community\", period=\"10\"}",
-          "legendFormat": "{{world}} - 10s Min",
+          "expr": "hytale_world_tps_avg{${server:raw}, period=\"60\"}",
+          "legendFormat": "{{world}} - 60s Avg",
           "refId": "B"
         },
         {
@@ -411,9 +482,27 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hytale_world_tps_target{server=\"community\"}",
-          "legendFormat": "{{world}} - Target TPS",
+          "expr": "hytale_world_tps_max{${server:raw}, period=\"10\"}",
+          "legendFormat": "{{world}} - 10s Worst (tps_max)",
           "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "hytale_world_tps_max{${server:raw}, period=\"300\"}",
+          "legendFormat": "{{world}} - 5m Worst (tps_max)",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "hytale_world_tps_target{${server:raw}}",
+          "legendFormat": "{{world}} - Target TPS",
+          "refId": "E"
         }
       ],
       "fieldConfig": {
@@ -428,7 +517,7 @@
             "lineWidth": 2,
             "showPoints": "never",
             "thresholdsStyle": {
-              "mode": "line"
+              "mode": "dashed"
             }
           },
           "max": 32,
@@ -437,15 +526,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "transparent",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "rgba(204, 204, 220, 0.35)",
                 "value": 20
               },
               {
-                "color": "green",
+                "color": "rgba(204, 204, 220, 0.35)",
                 "value": 28
               }
             ]
@@ -498,7 +587,8 @@
           "mode": "multi",
           "sort": "none"
         }
-      }
+      },
+      "description": "Note: ApexHosting PrometheusExporter reports worst-tick TPS in hytale_world_tps_max (highest tick duration)."
     },
     {
       "id": 8,
@@ -520,7 +610,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hytale_players_online{server=\"community\"}",
+          "expr": "hytale_players_online{${server:raw}}",
           "legendFormat": "World: {{world}}",
           "refId": "A"
         }
@@ -580,7 +670,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hytale_entities_active{server=\"community\"}",
+          "expr": "hytale_entities_active{${server:raw}}",
           "legendFormat": "World: {{world}}",
           "refId": "A"
         }
@@ -636,7 +726,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hytale_chunks_active{server=\"community\"}",
+          "expr": "hytale_chunks_active{${server:raw}}",
           "legendFormat": "Active Chunks ({{world}})",
           "refId": "A"
         },
@@ -645,8 +735,8 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(hytale_chunks_generated_total{server=\"community\"}[5m])",
-          "legendFormat": "Generated Chunks/s ({{world}})",
+          "expr": "rate(hytale_chunks_loaded_total{${server:raw}}[1m])",
+          "legendFormat": "Total Loaded/s ({{world}})",
           "refId": "B"
         },
         {
@@ -654,9 +744,18 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(hytale_chunks_loaded_disk_total{server=\"community\"}[5m])",
-          "legendFormat": "Disk Loaded Chunks/s ({{world}})",
+          "expr": "rate(hytale_chunks_loaded_disk_total{${server:raw}}[1m])",
+          "legendFormat": "Disk Loaded/s ({{world}})",
           "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "rate(hytale_chunks_generated_total{${server:raw}}[1m])",
+          "legendFormat": "Generated/s ({{world}})",
+          "refId": "D"
         }
       ],
       "fieldConfig": {
@@ -670,9 +769,26 @@
             "lineInterpolation": "smooth",
             "lineWidth": 2
           },
-          "unit": "none"
+          "unit": "ops"
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^Active Chunks.*"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -721,7 +837,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_memory_used_bytes{server=\"community\", area=\"heap\"}",
+          "expr": "jvm_memory_used_bytes{${server:raw}, area=\"heap\"}",
           "legendFormat": "Heap Used",
           "refId": "A"
         },
@@ -730,7 +846,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_memory_committed_bytes{server=\"community\", area=\"heap\"}",
+          "expr": "jvm_memory_committed_bytes{${server:raw}, area=\"heap\"}",
           "legendFormat": "Heap Committed",
           "refId": "B"
         },
@@ -739,7 +855,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_memory_max_bytes{server=\"community\", area=\"heap\"}",
+          "expr": "jvm_memory_max_bytes{${server:raw}, area=\"heap\"}",
           "legendFormat": "Heap Max Limit",
           "refId": "C"
         },
@@ -748,9 +864,18 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_memory_used_bytes{server=\"community\", area=\"nonheap\"}",
+          "expr": "jvm_memory_used_bytes{${server:raw}, area=\"nonheap\"}",
           "legendFormat": "Non-Heap Used",
           "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "jvm_memory_committed_bytes{${server:raw}, area=\"nonheap\"}",
+          "legendFormat": "Non-Heap Committed",
+          "refId": "E"
         }
       ],
       "fieldConfig": {
@@ -835,7 +960,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(jvm_gc_collection_seconds_sum{server=\"community\"}[1m])",
+          "expr": "rate(jvm_gc_collection_seconds_sum{${server:raw}}[1m])",
           "legendFormat": "GC Pause Time ({{gc}})",
           "refId": "A"
         },
@@ -844,7 +969,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(jvm_gc_collection_seconds_count{server=\"community\"}[1m])",
+          "expr": "rate(jvm_gc_collection_seconds_count{${server:raw}}[1m])",
           "legendFormat": "GC Cycles/s ({{gc}})",
           "refId": "B"
         }
@@ -899,7 +1024,7 @@
     },
     {
       "id": 13,
-      "title": "JVM Memory Pools (Eden, Old Gen, Metaspace)",
+      "title": "JVM Memory Pools Used",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -907,7 +1032,7 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 8,
         "x": 0,
         "y": 30
       },
@@ -917,7 +1042,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_memory_pool_used_bytes{server=\"community\"}",
+          "expr": "jvm_memory_pool_used_bytes{${server:raw}}",
           "legendFormat": "Used: {{pool}}",
           "refId": "A"
         }
@@ -959,6 +1084,64 @@
       }
     },
     {
+      "id": 22,
+      "title": "JVM Memory Allocation Rate",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 30
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "rate(jvm_memory_pool_allocated_bytes_total{${server:raw}}[1m])",
+          "legendFormat": "Alloc/s: {{pool}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2
+          },
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "sortBy": "Last *",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
       "id": 14,
       "title": "JVM Buffer Pools (Netty / QUIC & Memory-Mapped IO)",
       "type": "timeseries",
@@ -968,8 +1151,8 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
-        "x": 12,
+        "w": 8,
+        "x": 16,
         "y": 30
       },
       "targets": [
@@ -978,7 +1161,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_buffer_pool_used_bytes{server=\"community\"}",
+          "expr": "jvm_buffer_pool_used_bytes{${server:raw}}",
           "legendFormat": "Used Bytes ({{pool}})",
           "refId": "A"
         },
@@ -987,9 +1170,18 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_buffer_pool_capacity_bytes{server=\"community\"}",
+          "expr": "jvm_buffer_pool_capacity_bytes{${server:raw}}",
           "legendFormat": "Capacity Bytes ({{pool}})",
           "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "jvm_buffer_pool_used_buffers{${server:raw}}",
+          "legendFormat": "Buffers ({{pool}})",
+          "refId": "C"
         }
       ],
       "fieldConfig": {
@@ -1005,7 +1197,24 @@
           },
           "unit": "bytes"
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^Buffers .*"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -1038,7 +1247,7 @@
     },
     {
       "id": 15,
-      "title": "Process CPU Usage (Cores)",
+      "title": "Process CPU & JIT Compilation (Cores)",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -1056,9 +1265,18 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(process_cpu_seconds_total{server=\"community\"}[1m])",
+          "expr": "rate(process_cpu_seconds_total{${server:raw}}[1m])",
           "legendFormat": "CPU Cores",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "rate(jvm_compilation_time_seconds_total{${server:raw}}[1m])",
+          "legendFormat": "JIT Compilation (cores)",
+          "refId": "B"
         }
       ],
       "fieldConfig": {
@@ -1130,7 +1348,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_threads_current{server=\"community\"}",
+          "expr": "jvm_threads_current{${server:raw}}",
           "legendFormat": "Total Threads",
           "refId": "A"
         },
@@ -1139,7 +1357,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_threads_state{server=\"community\", state=\"RUNNABLE\"}",
+          "expr": "jvm_threads_state{${server:raw}, state=\"RUNNABLE\"}",
           "legendFormat": "Runnable",
           "refId": "B"
         },
@@ -1148,7 +1366,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_threads_state{server=\"community\", state=\"TIMED_WAITING\"}",
+          "expr": "jvm_threads_state{${server:raw}, state=\"TIMED_WAITING\"}",
           "legendFormat": "Timed Waiting",
           "refId": "C"
         },
@@ -1157,7 +1375,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_threads_state{server=\"community\", state=\"WAITING\"}",
+          "expr": "jvm_threads_state{${server:raw}, state=\"WAITING\"}",
           "legendFormat": "Waiting",
           "refId": "D"
         },
@@ -1166,9 +1384,27 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_threads_state{server=\"community\", state=\"BLOCKED\"}",
+          "expr": "jvm_threads_state{${server:raw}, state=\"BLOCKED\"}",
           "legendFormat": "Blocked",
           "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "jvm_threads_peak{${server:raw}}",
+          "legendFormat": "Peak",
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "jvm_threads_daemon{${server:raw}}",
+          "legendFormat": "Daemon",
+          "refId": "G"
         }
       ],
       "fieldConfig": {
@@ -1223,7 +1459,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "process_resident_memory_bytes{server=\"community\"}",
+          "expr": "process_resident_memory_bytes{${server:raw}}",
           "legendFormat": "RSS Memory",
           "refId": "A"
         },
@@ -1232,7 +1468,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "process_virtual_memory_bytes{server=\"community\"}",
+          "expr": "process_virtual_memory_bytes{${server:raw}}",
           "legendFormat": "Virtual Memory",
           "refId": "B"
         },
@@ -1241,7 +1477,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "process_open_fds{server=\"community\"}",
+          "expr": "process_open_fds{${server:raw}}",
           "legendFormat": "Open FDs",
           "refId": "C"
         }
@@ -1327,7 +1563,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hytale_metrics_collector_time_ms{server=\"community\"}",
+          "expr": "hytale_metrics_collector_time_ms{${server:raw}}",
           "legendFormat": "Collector Scrape Time",
           "refId": "A"
         }
@@ -1373,7 +1609,7 @@
       },
       "gridPos": {
         "h": 6,
-        "w": 6,
+        "w": 4,
         "x": 12,
         "y": 48
       },
@@ -1383,10 +1619,20 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(jvm_threads_deadlocked{server=\"community\"}) or vector(0)",
+          "expr": "sum(jvm_threads_deadlocked{${server:raw}}) or vector(0)",
           "instant": true,
           "legendFormat": "Deadlocks",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(jvm_threads_deadlocked_monitor{${server:raw}}) or vector(0)",
+          "legendFormat": "Monitor Deadlocks",
+          "refId": "B",
+          "instant": true
         }
       ],
       "fieldConfig": {
@@ -1430,7 +1676,7 @@
     },
     {
       "id": 20,
-      "title": "Total Classes Loaded vs Unloaded",
+      "title": "Classes & Thread Churn",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -1438,8 +1684,8 @@
       },
       "gridPos": {
         "h": 6,
-        "w": 6,
-        "x": 18,
+        "w": 4,
+        "x": 16,
         "y": 48
       },
       "targets": [
@@ -1448,20 +1694,40 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_classes_currently_loaded{server=\"community\"}",
-          "instant": true,
-          "legendFormat": "Currently Loaded",
-          "refId": "A"
+          "expr": "jvm_classes_currently_loaded{${server:raw}}",
+          "legendFormat": "Classes Current",
+          "refId": "A",
+          "instant": true
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "jvm_classes_unloaded_total{server=\"community\"}",
-          "instant": true,
-          "legendFormat": "Unloaded",
-          "refId": "B"
+          "expr": "jvm_classes_loaded_total{${server:raw}}",
+          "legendFormat": "Classes Loaded",
+          "refId": "B",
+          "instant": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "jvm_classes_unloaded_total{${server:raw}}",
+          "legendFormat": "Classes Unloaded",
+          "refId": "C",
+          "instant": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "jvm_threads_started_total{${server:raw}}",
+          "legendFormat": "Threads Started",
+          "refId": "D",
+          "instant": true
         }
       ],
       "fieldConfig": {
@@ -1488,6 +1754,85 @@
         },
         "textMode": "auto"
       }
+    },
+    {
+      "id": 23,
+      "title": "File Descriptors & Finalization",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 4,
+        "x": 20,
+        "y": 48
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "process_open_fds{${server:raw}}",
+          "legendFormat": "Open FDs",
+          "refId": "A",
+          "instant": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "process_max_fds{${server:raw}}",
+          "legendFormat": "Max FDs",
+          "refId": "B",
+          "instant": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "jvm_memory_objects_pending_finalization{${server:raw}}",
+          "legendFormat": "Pending Finalization",
+          "refId": "C",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value_and_name"
+      }
     }
   ],
   "refresh": "10s",
@@ -1495,11 +1840,39 @@
   "style": "dark",
   "tags": [
     "hytale",
-    "gaming",
-    "community"
+    "gaming"
   ],
   "templating": {
-    "list": []
+    "list": [
+      {
+        "current": {
+          "selected": true,
+          "text": "Hytale",
+          "value": "service=\"hytale\""
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Server",
+        "multi": false,
+        "name": "server",
+        "options": [
+          {
+            "selected": true,
+            "text": "Hytale",
+            "value": "service=\"hytale\""
+          },
+          {
+            "selected": false,
+            "text": "Community",
+            "value": "server=\"community\""
+          }
+        ],
+        "query": "Hytale : service=\"hytale\",Community : server=\"community\"",
+        "queryValue": "",
+        "skipUrlSync": false,
+        "type": "custom"
+      }
+    ]
   },
   "time": {
     "from": "now-1h",
@@ -1515,7 +1888,7 @@
     ]
   },
   "timezone": "",
-  "title": "Hytale - Community",
-  "uid": "hytale-community",
+  "title": "Hytale",
+  "uid": "hytale",
   "version": 1
 }
