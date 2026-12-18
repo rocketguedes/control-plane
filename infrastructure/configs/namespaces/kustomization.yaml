@@ -12,6 +12,7 @@ resources:
   - gatus.yaml
   - headlamp.yaml
   - headscale.yaml
+  - hytale.yaml
   - livekit.yaml
   - lldap.yaml
   - monitoring.yaml
