@@ -85,6 +85,17 @@ resource "oci_core_default_security_list" "default" {
     }
   }
   ingress_security_rules {
+    description = "Hytale Server"
+    protocol    = "17"
+    source      = "0.0.0.0/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    udp_options {
+      max = 5520
+      min = 5520
+    }
+  }
+  ingress_security_rules {
     description = ""
     protocol    = "17"
     source      = "::/0"
@@ -115,6 +126,17 @@ resource "oci_core_default_security_list" "default" {
     udp_options {
       max = 7882
       min = 7882
+    }
+  }
+  ingress_security_rules {
+    description = "Hytale Server"
+    protocol    = "17"
+    source      = "::/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    udp_options {
+      max = 5520
+      min = 5520
     }
   }
   ingress_security_rules {
