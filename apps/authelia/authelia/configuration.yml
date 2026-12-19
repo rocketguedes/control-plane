@@ -93,6 +93,11 @@ identity_providers:
         rules:
           - policy: "one_factor"
             subject: "group:chat"
+      music_access:
+        default_policy: "deny"
+        rules:
+          - policy: "one_factor"
+            subject: "group:music"
     clients:
       - client_id: "vaultwarden"
         client_name: "vaultwarden"
@@ -213,6 +218,25 @@ identity_providers:
         response_types:
           - "code"
         authorization_policy: "forge_access"
+        consent_mode: "implicit"
+        require_pkce: true
+        token_endpoint_auth_method: "client_secret_basic"
+      - client_id: "navidrome"
+        client_name: "navidrome"
+        client_secret: '{{ secret "/app/secrets/OIDC_NAVIDROME_CLIENT_SECRET" }}'
+        public: false
+        redirect_uris:
+          - "https://music.guedescloud.com.br/auth/plugin/oidc-login/authelia/callback"
+        scopes:
+          - "openid"
+          - "profile"
+          - "email"
+        claims_policy: "default"
+        grant_types:
+          - "authorization_code"
+        response_types:
+          - "code"
+        authorization_policy: "music_access"
         consent_mode: "implicit"
         require_pkce: true
         token_endpoint_auth_method: "client_secret_basic"

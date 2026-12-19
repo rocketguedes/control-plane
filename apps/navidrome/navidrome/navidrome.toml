@@ -10,6 +10,7 @@ DevAPIv1 = true
 EnableNaturalSorting = true
 EnableWebPEncoding = true
 EnforceNonRootUser = true
+HidePasswordLogin = true
 ImageCacheSize = "1GB"
 
 [Backup]
