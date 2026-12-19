@@ -58,9 +58,9 @@ blocking:
   blockType: zeroIp
   loading:
     refreshPeriod: 4h
-    strategy: fast
+    strategy: blocking
     downloads:
-      timeout: 60s
+      timeout: 20s
       cachePath: /app/cache
 
 caching:
