@@ -72,6 +72,8 @@ spec:
 
               fetch_plugin "audiomuseai" "$PLUGINS_AUDIOMUSEAI_SHA256" "https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin/releases/download/${PLUGINS_AUDIOMUSEAI_VERSION}/audiomuseai.ndp"
 
+              fetch_plugin "oidc-login" "$PLUGINS_OIDC_LOGIN_SHA256" "https://github.com/navidrome/oidc-plugin/releases/download/${PLUGINS_OIDC_LOGIN_VERSION}/oidc-login.ndp"
+
               # `navidrome plugin` subcommands open SQLite directly without running
               # schema migrations (`db.Init`), so on a fresh /data directory they fail
               # with missing tables. `artwork status` calls `db.Init` safely and
@@ -85,6 +87,12 @@ spec:
               navidrome --nobanner plugin enable apple-music
               navidrome --nobanner plugin edit audiomuseai --config="{\"apiToken\": \"$AUDIOMUSE_API_TOKEN\", \"apiUrl\": \"$AUDIOMUSE_API_URL\", \"instantMixSource\": \"dclap\"}"
               navidrome --nobanner plugin enable audiomuseai
+              navidrome --nobanner plugin edit oidc-login \
+                --all-users \
+                --create-users \
+                --link-by-username \
+                --config="{\"idps\":[{\"id\":\"authelia\",\"label\":\"Sign in with Authelia\",\"issuer\":\"https://accounts.guedescloud.com.br\",\"clientId\":\"navidrome\",\"clientSecret\":\"$OIDC_CLIENT_SECRET\"}]}"
+              navidrome --nobanner plugin enable oidc-login
           envFrom:
             - secretRef:
                 name: navidrome
@@ -101,6 +109,10 @@ spec:
               value: v12
             - name: PLUGINS_AUDIOMUSEAI_SHA256
               value: da8512c4f3b2d3a58fea611e3ab36c7ad53e7ddc7c9d9b16231101ae98809ed8
+            - name: PLUGINS_OIDC_LOGIN_VERSION
+              value: v0.0.1
+            - name: PLUGINS_OIDC_LOGIN_SHA256
+              value: 5149c4b4561154b4508e9cfb28d7713f63453b796c97eef4db1c287198b55971
           volumeMounts:
             - name: navidrome
               mountPath: /data
