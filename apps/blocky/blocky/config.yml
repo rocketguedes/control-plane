@@ -43,6 +43,10 @@ blocking:
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.tiktok.extended.txt
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.winoffice.txt
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.samsung.txt
+  allowlists:
+    referral:
+      - |
+        open.spotify.com
   clientGroupsBlock:
     default:
       - ads
