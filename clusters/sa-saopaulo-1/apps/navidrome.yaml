@@ -38,9 +38,9 @@ spec:
   imageRepositoryRef:
     name: navidrome
   filterTags:
-    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+    pattern: '^develop$'
   digestReflectionPolicy: Always
   interval: 1h
   policy:
-    semver:
-      range: "0.65.x"
+    alphabetical:
+      order: asc
