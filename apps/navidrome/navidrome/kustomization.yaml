@@ -13,6 +13,9 @@ configMapGenerator:
   - name: navidrome
     files:
       - navidrome.toml
+  - name: navidrome-init
+    files:
+      - configure_navidrome.sh
 images:
   - name: docker.io/navidrome/navidrome
     newTag: develop # {"$imagepolicy": "flux-system:navidrome:tag"}

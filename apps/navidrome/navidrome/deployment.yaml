@@ -38,59 +38,11 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       initContainers:
-        - name: navidrome-plugins-init
+        - name: configure-navidrome
           image: docker.io/navidrome/navidrome
           command:
             - /bin/sh
-          args:
-            - -c
-            - |
-              set -eu
-
-              mkdir -p /data/plugins
-              trap 'rm -f /data/plugins/*.tmp.ndp' EXIT
-
-              fetch_plugin() {
-                local name=$1
-                local checksum=$2
-                local url=$3
-
-                local target="/data/plugins/${name}.ndp"
-                local tmp="${target}.tmp.ndp"
-
-                if [ -f "$target" ] && echo "${checksum}  ${target}" | sha256sum -c -s; then
-                  return 0
-                fi
-
-                wget -qO "$tmp" "$url"
-                echo "${checksum}  ${tmp}" | sha256sum -c -s
-                navidrome --nobanner plugin validate "$tmp"
-                mv "$tmp" "$target"
-              }
-
-              fetch_plugin "apple-music" "$PLUGINS_APPLE_MUSIC_SHA256" "https://github.com/navidrome/apple-music-plugin/releases/download/${PLUGINS_APPLE_MUSIC_VERSION}/apple-music.ndp"
-
-              fetch_plugin "audiomuseai" "$PLUGINS_AUDIOMUSEAI_SHA256" "https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin/releases/download/${PLUGINS_AUDIOMUSEAI_VERSION}/audiomuseai.ndp"
-
-              fetch_plugin "oidc-login" "$PLUGINS_OIDC_LOGIN_SHA256" "https://github.com/navidrome/oidc-plugin/releases/download/${PLUGINS_OIDC_LOGIN_VERSION}/oidc-login.ndp"
-
-              # `navidrome plugin` subcommands open SQLite directly without running
-              # schema migrations (`db.Init`), so on a fresh /data directory they fail
-              # with missing tables. `artwork status` calls `db.Init` safely and
-              # initializes navidrome.db before plugin rescan/edit/enable run.
-              navidrome --nobanner artwork status
-
-              navidrome --nobanner plugin rescan
-              navidrome --nobanner plugin edit apple-music --config='{"enable_album_images": false}'
-              navidrome --nobanner plugin enable apple-music
-              navidrome --nobanner plugin edit audiomuseai --config="{\"apiToken\": \"$AUDIOMUSE_API_TOKEN\", \"apiUrl\": \"$AUDIOMUSE_API_URL\", \"instantMixSource\": \"dclap\"}"
-              navidrome --nobanner plugin enable audiomuseai
-              navidrome --nobanner plugin edit oidc-login \
-                --all-users \
-                --create-users \
-                --link-by-username \
-                --config="{\"idps\":[{\"id\":\"authelia\",\"label\":\"Sign in with Authelia\",\"issuer\":\"https://accounts.guedescloud.com.br\",\"clientId\":\"navidrome\",\"clientSecret\":\"$OIDC_CLIENT_SECRET\"}]}"
-              navidrome --nobanner plugin enable oidc-login
+            - /scripts/configure_navidrome.sh
           envFrom:
             - secretRef:
                 name: navidrome
@@ -118,6 +70,9 @@ spec:
             - name: config
               mountPath: /data/navidrome.toml
               subPath: navidrome.toml
+              readOnly: true
+            - name: init
+              mountPath: /scripts
               readOnly: true
             - name: tmp
               mountPath: /tmp
@@ -198,6 +153,9 @@ spec:
         - name: config
           configMap:
             name: navidrome
+        - name: init
+          configMap:
+            name: navidrome-init
         - name: navidrome
           persistentVolumeClaim:
             claimName: navidrome
