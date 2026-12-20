@@ -78,9 +78,7 @@ spec:
               # schema migrations (`db.Init`), so on a fresh /data directory they fail
               # with missing tables. `artwork status` calls `db.Init` safely and
               # initializes navidrome.db before plugin rescan/edit/enable run.
-              if [ ! -f /data/navidrome.db ]; then
-                navidrome --nobanner artwork status
-              fi
+              navidrome --nobanner artwork status
 
               navidrome --nobanner plugin rescan
               navidrome --nobanner plugin edit apple-music --config='{"enable_album_images": false}'
