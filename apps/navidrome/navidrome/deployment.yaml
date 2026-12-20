@@ -60,9 +60,9 @@ spec:
             - name: PLUGINS_AUDIOMUSEAI_SHA256
               value: da8512c4f3b2d3a58fea611e3ab36c7ad53e7ddc7c9d9b16231101ae98809ed8
             - name: PLUGINS_OIDC_LOGIN_VERSION
-              value: v0.0.1
+              value: v0.0.2
             - name: PLUGINS_OIDC_LOGIN_SHA256
-              value: 5149c4b4561154b4508e9cfb28d7713f63453b796c97eef4db1c287198b55971
+              value: 4d682091a40448208000b91cbfdce3f67962667395d24cc59e91662f0215b60f
           volumeMounts:
             - name: navidrome
               mountPath: /data
