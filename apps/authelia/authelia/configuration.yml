@@ -64,14 +64,13 @@ identity_providers:
         - "token"
       allowed_origins_from_client_redirect_uris: true
     claims_policies:
-      default:
+      headlamp:
         id_token:
           - "email"
           - "email_verified"
           - "name"
           - "preferred_username"
           - "groups"
-          - "alt_emails"
     authorization_policies:
       admin_only:
         default_policy: "deny"
@@ -110,7 +109,6 @@ identity_providers:
           - "profile"
           - "email"
           - "offline_access"
-        claims_policy: "default"
         grant_types:
           - "authorization_code"
           - "refresh_token"
@@ -129,7 +127,7 @@ identity_providers:
           - "email"
           - "groups"
           - "offline_access"
-        claims_policy: "default"
+        claims_policy: "headlamp"
         grant_types:
           - "authorization_code"
           - "refresh_token"
@@ -151,7 +149,6 @@ identity_providers:
           - "profile"
           - "email"
           - "groups"
-        claims_policy: "default"
         grant_types:
           - "authorization_code"
         response_types:
@@ -171,7 +168,6 @@ identity_providers:
           - "profile"
           - "email"
           - "groups"
-        claims_policy: "default"
         grant_types:
           - "authorization_code"
         response_types:
@@ -192,7 +188,6 @@ identity_providers:
           - "profile"
           - "email"
           - "groups"
-        claims_policy: "default"
         grant_types:
           - "authorization_code"
         response_types:
@@ -212,7 +207,6 @@ identity_providers:
           - "profile"
           - "email"
           - "groups"
-        claims_policy: "default"
         grant_types:
           - "authorization_code"
         response_types:
@@ -231,7 +225,6 @@ identity_providers:
           - "openid"
           - "profile"
           - "email"
-        claims_policy: "default"
         grant_types:
           - "authorization_code"
         response_types:
