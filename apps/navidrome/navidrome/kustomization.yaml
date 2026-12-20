@@ -19,7 +19,7 @@ configMapGenerator:
 images:
   - name: docker.io/navidrome/navidrome
     newTag: develop # {"$imagepolicy": "flux-system:navidrome:tag"}
-    digest: sha256:59204d68144483df840239e798d30d26e0a1b9fb3107fece55d15ca10de939c8 # {"$imagepolicy": "flux-system:navidrome:digest"}
+    digest: sha256:ca09022bf29cf60494b29d340d36780e5f1bad37db5a46068dd228d71b62037d # {"$imagepolicy": "flux-system:navidrome:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: navidrome
