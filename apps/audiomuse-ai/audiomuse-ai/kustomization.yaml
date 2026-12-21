@@ -16,7 +16,7 @@ resources:
 images:
   - name: ghcr.io/neptunehub/audiomuse-ai
     newTag: pr-1080 # {"$imagepolicy": "flux-system:audiomuse-ai:tag"}
-    digest: sha256:dc49a65ed113e1b38e3158824222c9ca05d3c8e49003c9ace10ce221fbd93513 # {"$imagepolicy": "flux-system:audiomuse-ai:digest"}
+    digest: sha256:06b766402588f82eb898d68979f68ce34bb80734d4ed5da3753224dc38296ac3 # {"$imagepolicy": "flux-system:audiomuse-ai:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5 # {"$imagepolicy": "flux-system:busybox:digest"}
