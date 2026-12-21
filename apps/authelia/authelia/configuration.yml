@@ -233,4 +233,23 @@ identity_providers:
         consent_mode: "implicit"
         require_pkce: true
         token_endpoint_auth_method: "client_secret_basic"
+      - client_id: "audiomuse-ai"
+        client_name: "AudioMuse-AI"
+        client_secret: '{{ secret "/app/secrets/OIDC_AUDIOMUSE_CLIENT_SECRET" }}'
+        public: false
+        redirect_uris:
+          - "https://discover.guedescloud.com.br/auth/oidc/callback"
+        scopes:
+          - "openid"
+          - "profile"
+          - "email"
+          - "groups"
+        grant_types:
+          - "authorization_code"
+        response_types:
+          - "code"
+        authorization_policy: "music_access"
+        consent_mode: "implicit"
+        require_pkce: true
+        token_endpoint_auth_method: "client_secret_basic"
 ...
