@@ -18,6 +18,10 @@ Count = 7
 Path = "/backup"
 Schedule = "0 0 * * *"
 
+[ExtAuth]
+TrustedSources = "10.42.0.0/16,fd42::/56,10.43.0.0/16,fd43::/112"
+UserHeader = ""
+
 [Jellyfin]
 Enabled = true
 
