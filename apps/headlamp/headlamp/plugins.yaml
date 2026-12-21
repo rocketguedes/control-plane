@@ -4,7 +4,7 @@ plugins:
     version: 0.1.1
   - name: cnpg
     source: https://artifacthub.io/packages/headlamp/cnpg-headlamp-plugin/cnpg-headlamp-plugin
-    version: 0.1.9
+    version: 1.0.0
   - name: flux
     source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_flux
     version: 0.8.0
