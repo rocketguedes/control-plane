@@ -18,6 +18,13 @@ data:
   NAVIDROME_URL: http://navidrome.navidrome.svc.cluster.local:4533
   NAVIDROME_USER: leandro
   NEURAL_FINGERPRINT_ENABLED: "true"
+  OIDC_ADMIN_GROUP: admin
+  OIDC_BUTTON_LABEL: Sign in with Authelia
+  OIDC_CLIENT_ID: audiomuse-ai
+  OIDC_ENABLED: "true"
+  OIDC_ISSUER_URL: https://accounts.guedescloud.com.br
+  OIDC_SCOPES: openid profile email groups
+  OIDC_USER_GROUP: music
   POSTGRES_DB: audiomusedb
   POSTGRES_HOST: postgresql-rw.postgresql.svc.cluster.local
   POSTGRES_PORT: "5432"
