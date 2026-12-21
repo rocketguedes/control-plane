@@ -23,6 +23,7 @@ data:
   OIDC_CLIENT_ID: audiomuse-ai
   OIDC_ENABLED: "true"
   OIDC_ISSUER_URL: https://accounts.guedescloud.com.br
+  OIDC_REDIRECT_URI: https://discover.guedescloud.com.br/auth/oidc/callback
   OIDC_SCOPES: openid profile email groups
   OIDC_USER_GROUP: music
   POSTGRES_DB: audiomusedb
