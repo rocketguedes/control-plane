@@ -40,9 +40,9 @@ spec:
   imageRepositoryRef:
     name: audiomuse-ai
   filterTags:
-    pattern: '^pr-1080$'
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
   digestReflectionPolicy: Always
   interval: 1h
   policy:
-    alphabetical:
-      order: asc
+    semver:
+      range: "3.x"
