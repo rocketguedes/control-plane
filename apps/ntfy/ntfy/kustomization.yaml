@@ -15,12 +15,12 @@ configMapGenerator:
       - templates/flux.yml
 images:
   - name: docker.io/binwiederhier/ntfy
-    newTag: v2.38.4 # {"$imagepolicy": "flux-system:ntfy:tag"}
-    digest: sha256:921f9adcb8687d2e72904519b572f7dafdcba51fc37984d0df5466c88ec15559 # {"$imagepolicy": "flux-system:ntfy:digest"}
+    newTag: v2.39.0 # {"$imagepolicy": "flux-system:ntfy:tag"}
+    digest: sha256:0d9454429e6ae94723076da75068319e9ad6a9a0d1a4cf73004ba9f21a48e16d # {"$imagepolicy": "flux-system:ntfy:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: ntfy
-      app.kubernetes.io/version: v2.38.4 # {"$imagepolicy": "flux-system:ntfy:tag"}
+      app.kubernetes.io/version: v2.39.0 # {"$imagepolicy": "flux-system:ntfy:tag"}
