@@ -1,0 +1,65 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: blocky
+  labels:
+    app.kubernetes.io/name: blocky
+    app.kubernetes.io/instance: blocky
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: blocky
+      app.kubernetes.io/instance: blocky
+  ingress:
+    # Tailscale/Headscale clients query Blocky directly over the tailnet.
+    - fromCIDR:
+        - 100.64.0.0/10
+        - fd7a:115c:a1e0::/48
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: traefik
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: victoria-metrics-single
+      toPorts:
+        - ports:
+            - port: "4000"
+              protocol: TCP
+  egress:
+    # Enable DNS proxy so toFQDNs rules resolve dynamically.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+    # DoT upstreams (Quad9 and Cloudflare) from config.yml.
+    - toCIDR:
+        - 149.112.112.112/32
+        - 2620:fe::fe/128
+        - 1.0.0.1/32
+        - 2606:4700:4700::1001/128
+      toPorts:
+        - ports:
+            - port: "853"
+              protocol: TCP
+    - toFQDNs:
+        - matchName: raw.githubusercontent.com
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
