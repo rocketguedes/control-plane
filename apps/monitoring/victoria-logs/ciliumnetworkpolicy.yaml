@@ -1,0 +1,39 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: victoria-logs
+  labels:
+    app.kubernetes.io/name: victoria-logs
+    app.kubernetes.io/instance: victoria-logs
+    app.kubernetes.io/component: server
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: victoria-logs
+      app.kubernetes.io/instance: victoria-logs
+      app.kubernetes.io/component: server
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "9428"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: vector
+            app.kubernetes.io/name: vector
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: grafana
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: victoria-metrics-single
+      toPorts:
+        - ports:
+            - port: "9428"
+              protocol: TCP
+  # Explicit deny rule so Cilium enables egress enforcement (v1.20.6 bug).
+  egressDeny:
+    - toEntities:
+        - all
