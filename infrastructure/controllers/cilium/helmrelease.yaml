@@ -53,6 +53,13 @@ spec:
       hostNetwork:
         enabled: true
     hubble:
+      # Ship via stdout so Vector forwards flows to VictoriaLogs.
+      export:
+        static:
+          enabled: true
+          filePath: stdout
+          allowList:
+            - '{"verdict":["DROPPED","ERROR"]}'
       redact:
         enabled: true
         http:
