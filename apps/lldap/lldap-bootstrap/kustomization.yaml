@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: lldap
 resources:
   - job.yaml
+  - networkpolicy.yaml
 images:
   - name: docker.io/lldap/lldap
     newTag: v0.6.4-alpine-rootless # {"$imagepolicy": "flux-system:lldap:tag"}

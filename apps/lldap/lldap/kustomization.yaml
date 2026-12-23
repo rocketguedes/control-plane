@@ -5,6 +5,7 @@ resources:
   - configmap.yaml
   - deployment.yaml
   - httproute.yaml
+  - networkpolicy.yaml
   - persistentvolumeclaim.yaml
   - secret.yaml
   - service.yaml
