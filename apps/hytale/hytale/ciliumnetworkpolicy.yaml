@@ -1,0 +1,53 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: hytale
+  labels:
+    app.kubernetes.io/name: hytale
+    app.kubernetes.io/instance: hytale
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: hytale
+      app.kubernetes.io/instance: hytale
+  ingress:
+    - fromEntities:
+        - world
+        - host
+      toPorts:
+        - ports:
+            - port: "5520"
+              protocol: UDP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: victoria-metrics-single
+      toPorts:
+        - ports:
+            - port: "5523"
+              protocol: TCP
+  egress:
+    # Enable DNS proxy so toFQDNs rules resolve dynamically.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toFQDNs:
+        - matchName: oauth.accounts.hytale.com
+        - matchName: sessions.hytale.com
+        - matchName: account-data.hytale.com
+        - matchName: server-discovery.hytale.com
+        - matchName: ht-game-assets-release.de7106a42bcf6cf632edbccda3ea1394.r2.cloudflarestorage.com
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
