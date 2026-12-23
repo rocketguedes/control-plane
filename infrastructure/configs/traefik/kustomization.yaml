@@ -3,5 +3,6 @@ kind: Kustomization
 namespace: traefik
 resources:
   - certificate.yaml
+  - ciliumnetworkpolicy.yaml
   - gateway.yaml
   - http-filter-redirect.yaml
