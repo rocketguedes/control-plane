@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: headscale
 resources:
   - certificate.yaml
+  - ciliumnetworkpolicy.yaml
   - deployment.yaml
   - persistentvolumeclaim.yaml
   - secret.yaml
