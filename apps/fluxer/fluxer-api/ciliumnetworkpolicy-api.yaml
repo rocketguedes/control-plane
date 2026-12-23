@@ -1,0 +1,150 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: api
+  labels:
+    app.kubernetes.io/name: api
+    app.kubernetes.io/instance: fluxer
+    app.kubernetes.io/component: api
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: api
+      app.kubernetes.io/instance: fluxer
+      app.kubernetes.io/component: api
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - fromEndpoints:
+        - matchExpressions:
+            - key: app.kubernetes.io/name
+              operator: In
+              values:
+                - caddy
+                - admin
+                - app-proxy
+                - gateway
+                - push
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: gatus
+            app.kubernetes.io/name: gatus
+        - matchLabels:
+            io.kubernetes.pod.namespace: livekit
+            app.kubernetes.io/name: livekit
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  egress:
+    # Enable DNS proxy so toFQDNs rules resolve dynamically.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: postgresql
+            cnpg.io/cluster: postgresql
+            app.kubernetes.io/component: database
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: valkey
+      toPorts:
+        - ports:
+            - port: "6379"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: nats
+      toPorts:
+        - ports:
+            - port: "4222"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: meilisearch
+      toPorts:
+        - ports:
+            - port: "7700"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: seaweedfs
+      toPorts:
+        - ports:
+            - port: "8333"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: media-proxy
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: push
+      toPorts:
+        - ports:
+            - port: "8126"
+              protocol: TCP
+    # wait-for-dependencies probes all shard services on startup.
+    - toEndpoints:
+        - matchExpressions:
+            - key: app.kubernetes.io/name
+              operator: In
+              values:
+                - gifs
+                - gifs-shard
+                - messages
+                - messages-shard
+                - snowflakes
+                - snowflakes-shard
+                - unfurl
+                - unfurl-shard
+                - users
+                - users-shard
+      toPorts:
+        - ports:
+            - port: "8090"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: livekit
+            app.kubernetes.io/name: livekit
+      toPorts:
+        - ports:
+            - port: "7880"
+              protocol: TCP
+    - toFQDNs:
+        - matchName: accounts.guedescloud.com.br
+        - matchName: api.pwnedpasswords.com
+        - matchName: updates.maxmind.com
+        - matchName: download.maxmind.com
+        - matchName: mm-prod-geoip-databases.a2649acb697e2c09b632799562c076f2.r2.cloudflarestorage.com
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP

@@ -1,0 +1,60 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: nats
+  labels:
+    app.kubernetes.io/name: nats
+    app.kubernetes.io/instance: fluxer
+    app.kubernetes.io/component: messaging
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: nats
+      app.kubernetes.io/instance: fluxer
+      app.kubernetes.io/component: messaging
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "4222"
+              protocol: TCP
+    - fromEndpoints:
+        - matchExpressions:
+            - key: app.kubernetes.io/name
+              operator: In
+              values:
+                - api
+                - worker
+                - gateway
+                - media-proxy
+                - push
+                - gifs
+                - gifs-shard
+                - messages
+                - messages-shard
+                - snowflakes
+                - snowflakes-shard
+                - unfurl
+                - unfurl-shard
+                - users
+                - users-shard
+      toPorts:
+        - ports:
+            - port: "4222"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: nats
+      toPorts:
+        - ports:
+            - port: "6222"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: nats
+      toPorts:
+        - ports:
+            - port: "6222"
+              protocol: TCP
