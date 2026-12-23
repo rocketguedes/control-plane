@@ -1,0 +1,90 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: livekit
+  labels:
+    app.kubernetes.io/name: livekit
+    app.kubernetes.io/instance: livekit
+    app.kubernetes.io/component: server
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: livekit
+      app.kubernetes.io/instance: livekit
+      app.kubernetes.io/component: server
+  ingress:
+    - fromEntities:
+        - host
+        - ingress
+      toPorts:
+        - ports:
+            - port: "7880"
+              protocol: TCP
+    - fromEntities:
+        - world
+        - host
+      toPorts:
+        - ports:
+            - port: "7881"
+              protocol: TCP
+            - port: "7882"
+              protocol: UDP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: gatus
+            app.kubernetes.io/name: gatus
+        - matchLabels:
+            io.kubernetes.pod.namespace: fluxer
+            app.kubernetes.io/name: api
+        - matchLabels:
+            io.kubernetes.pod.namespace: fluxer
+            app.kubernetes.io/name: worker
+      toPorts:
+        - ports:
+            - port: "7880"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: victoria-metrics-single
+      toPorts:
+        - ports:
+            - port: "6789"
+              protocol: TCP
+  egress:
+    # Enable DNS proxy so toFQDNs rules resolve dynamically.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: fluxer
+            app.kubernetes.io/name: api
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    # rtc.use_external_ip discovers the node's public IP via STUN on startup.
+    - toFQDNs:
+        - matchName: stun.l.google.com
+        - matchName: stun1.l.google.com
+      toPorts:
+        - ports:
+            - port: "19302"
+              protocol: UDP
+    - toFQDNs:
+        - matchName: global.stun.twilio.com
+      toPorts:
+        - ports:
+            - port: "3478"
+              protocol: UDP
