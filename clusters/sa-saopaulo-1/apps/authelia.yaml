@@ -46,4 +46,4 @@ spec:
   interval: 1h
   policy:
     semver:
-      range: "4.39.x"
+      range: "4.x"
