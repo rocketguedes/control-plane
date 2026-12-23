@@ -1,0 +1,63 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: navidrome
+  labels:
+    app.kubernetes.io/name: navidrome
+    app.kubernetes.io/instance: navidrome
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: navidrome
+      app.kubernetes.io/instance: navidrome
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "4533"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: traefik
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            io.kubernetes.pod.namespace: gatus
+            app.kubernetes.io/name: gatus
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: victoria-metrics-single
+        - matchLabels:
+            io.kubernetes.pod.namespace: audiomuse-ai
+            app.kubernetes.io/name: audiomuse-ai
+      toPorts:
+        - ports:
+            - port: "4533"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: audiomuse-ai
+            app.kubernetes.io/name: audiomuse-ai
+            app.kubernetes.io/component: flask
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
+    # Plugin downloads (GitHub), OIDC (Authelia), and Apple Music metadata API.
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
