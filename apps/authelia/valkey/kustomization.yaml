@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: authelia
 resources:
   - deployment.yaml
+  - networkpolicy.yaml
   - persistentvolumeclaim.yaml
   - secret.yaml
   - service.yaml
