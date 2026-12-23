@@ -9,7 +9,6 @@ spec:
     provider: sops
   dependsOn:
     - name: authelia-postgresql
-    - name: authelia-valkey
     - name: lldap
     - name: namespaces
   interval: 1h0m0s

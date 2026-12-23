@@ -49,15 +49,6 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            io.kubernetes.pod.namespace: authelia
-            app.kubernetes.io/name: valkey
-            app.kubernetes.io/instance: valkey
-      toPorts:
-        - ports:
-            - port: "6379"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
             io.kubernetes.pod.namespace: lldap
             app.kubernetes.io/name: lldap
             app.kubernetes.io/instance: lldap
