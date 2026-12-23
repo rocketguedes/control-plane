@@ -2,10 +2,15 @@
 ---
 theme: "auto"
 server:
-  endpoints:
-    rate_limits:
-      openid_connect_token:
-        enable: false
+  headers:
+    trusted_proxies:
+      enable: true
+      networks:
+        - "10.42.0.0/16"
+        - "fd42::/56"
+        - "10.43.0.0/16"
+        - "fd43::/112"
+      walk_x_forwarded_for: true
 telemetry:
   metrics:
     enabled: true
@@ -36,6 +41,9 @@ session:
   inactivity: "14 days"
   expiration: "1 day"
   remember_me: "1 year"
+regulation:
+  modes:
+    - "ip"
 storage:
   encryption_key: '{{ secret "/app/secrets/STORAGE_ENCRYPTION_KEY" }}'
   postgres:
