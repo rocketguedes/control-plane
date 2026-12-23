@@ -1,0 +1,31 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: feishin
+  labels:
+    app.kubernetes.io/name: feishin
+    app.kubernetes.io/instance: feishin
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: feishin
+      app.kubernetes.io/instance: feishin
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "9180"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: traefik
+            app.kubernetes.io/name: traefik
+      toPorts:
+        - ports:
+            - port: "9180"
+              protocol: TCP
+  # Explicit deny rule so Cilium enables egress enforcement (v1.20.6 bug).
+  egressDeny:
+    - toEntities:
+        - all
