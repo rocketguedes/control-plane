@@ -41,7 +41,7 @@ spec:
           image: docker.io/library/eclipse-temurin
           stdin: true
           # Bash PID 1 in start.sh does not forward SIGTERM to foreground java;
-          # signal java directly so Hytale runs its shutdown hook and saves cleanly.
+          # signal java directly so Hytale shuts down and saves cleanly.
           lifecycle:
             preStop:
               exec:
@@ -103,7 +103,8 @@ spec:
                 - grep -qa HytaleServer.jar /proc/[0-9]*/cmdline
             periodSeconds: 30
             timeoutSeconds: 3
-            # Tolerates in-place `/update apply` copying Assets.zip (~4 GB) before restarting java.
+            # Tolerates `/update apply` copying Assets.zip (~4 GB) before
+            # restarting java.
             failureThreshold: 4
           readinessProbe:
             exec:

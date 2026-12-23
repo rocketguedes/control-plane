@@ -2,9 +2,7 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: hytale
-  # NOTE: Requires 'enforce: privileged' because Hytale exposes 5520/UDP via
-  # hostPort for QUIC game traffic. Pod Security Standards (Baseline) disallow
-  # non-zero hostPorts and Pod Security Admission does not support allowlists.
+  # QUIC uses hostPort 5520/UDP; PSS Baseline rejects non-zero hostPorts.
   # Ref: https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline
   labels:
     pod-security.kubernetes.io/enforce: privileged

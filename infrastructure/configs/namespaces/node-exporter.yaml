@@ -2,10 +2,8 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: node-exporter
-  # NOTE: Requires 'enforce: privileged' because node-exporter uses
-  # hostNetwork, hostPID, and hostPath volumes (/proc, /sys, /) to expose host
-  # kernel and hardware metrics. Pod Security Standards (Baseline) disallow
-  # host namespaces and hostPath volumes.
+  # Host metrics require hostNetwork, hostPID, and hostPath (/proc, /sys, /),
+  # which PSS Baseline disallows.
   # Ref: https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline
   labels:
     pod-security.kubernetes.io/enforce: privileged

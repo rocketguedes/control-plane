@@ -2,9 +2,7 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: headscale
-  # NOTE: Requires 'enforce: privileged' because Headscale exposes UDP 3478 via
-  # hostPort for STUN NAT traversal. Pod Security Standards (Baseline) disallow
-  # non-zero hostPorts and Pod Security Admission does not support allowlists.
+  # STUN uses hostPort 3478/UDP; PSS Baseline rejects non-zero hostPorts.
   # Ref: https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline
   labels:
     pod-security.kubernetes.io/enforce: privileged

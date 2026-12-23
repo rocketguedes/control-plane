@@ -12,11 +12,9 @@ spec:
         namespaces:
           from: All
 
-    # IMPORTANT: Discrete HTTPS listeners are required on port 443 instead of a
-    # wildcard (*.guedescloud.com.br) because Headscale uses TLS Passthrough on
-    # 443. Cilium rejects overlapping HTTPS termination and TLS passthrough
-    # hostnames on the same port with ProtocolConflict.
-    # Ref: https://github.com/cilium/cilium/blob/v1.20.5/operator/pkg/gateway-api/status_listener.go
+    # Discrete HTTPS listeners avoid ProtocolConflict with Headscale's TLS
+    # passthrough on 443 (Cilium rejects overlapping wildcard termination).
+    # Ref: https://github.com/cilium/cilium/blob/v1.20.6/operator/pkg/gateway-api/status_listener.go
     - name: connect-tls
       protocol: TLS
       port: 443

@@ -19,7 +19,7 @@ function configure_oauth() {
   full_auth_list=$(forgejo -c "${GITEA_APP_INI}" admin auth list --vertical-bars)
   local actual_auth_table=''
 
-  # Detect the actual auth table by its headline and trim any log output above it
+  # Strip any log output emitted above the auth table header.
   local regex="(.*)(ID\s+\|Name\s+\|Type\s+\|Enabled.*)"
   if [[ "${full_auth_list}" =~ $regex ]]; then
     actual_auth_table=$(echo "${BASH_REMATCH[2]}" | tail -n+2)

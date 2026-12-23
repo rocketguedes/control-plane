@@ -11,10 +11,8 @@ configMapGenerator:
   - name: authelia-config
     files:
       - configuration.yml
-# IMPORTANT: Flux ImagePolicy setter markers are intentionally omitted.
-# Authelia is the central IdP and upstream recommends manually reviewing
-# release notes before upgrading, as minor/patch versions may introduce
-# deprecations or breaking changes. Flux ImagePolicy triggers alerts only.
+# Omit Flux ImagePolicy setter markers so upgrades require manual review of
+# Authelia release notes; ImagePolicy only sends alerts.
 # Ref: https://www.authelia.com/policies/versioning/
 images:
   - name: ghcr.io/authelia/authelia
