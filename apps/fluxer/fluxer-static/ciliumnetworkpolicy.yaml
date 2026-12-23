@@ -1,0 +1,32 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: static-proxy
+  labels:
+    app.kubernetes.io/name: static-proxy
+    app.kubernetes.io/instance: fluxer
+    app.kubernetes.io/component: web
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: static-proxy
+      app.kubernetes.io/instance: fluxer
+      app.kubernetes.io/component: web
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: caddy
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  # Explicit deny rule so Cilium enables egress enforcement (v1.20.6 bug).
+  egressDeny:
+    - toEntities:
+        - all
