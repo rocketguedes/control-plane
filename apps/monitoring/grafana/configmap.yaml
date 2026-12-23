@@ -38,7 +38,7 @@ data:
   GF_DATABASE_USER: grafana
   GF_HELP_ENABLED: "false"
   GF_NEWS_NEWS_FEED_ENABLED: "false"
-  GF_PLUGINS_DISABLE_PLUGINS: cloudwatch,grafana-advisor-app,grafana-assistant-app,grafana-assistantonboarding-app,grafana-azure-monitor-datasource,grafana-exploretraces-app,grafana-lokiexplore-app,grafana-pathfinder-app,grafana-pyroscope-app,stackdriver
+  GF_PLUGINS_DISABLE_PLUGINS: cloudwatch,elasticsearch,grafana-advisor-app,grafana-assistant-app,grafana-assistantonboarding-app,grafana-azure-monitor-datasource,grafana-exploretraces-app,grafana-lokiexplore-app,grafana-metricsdrilldown-app,grafana-pathfinder-app,grafana-postgresql-datasource,grafana-pyroscope-app,grafana-pyroscope-datasource,influxdb,jaeger,loki,mssql,mysql,opentsdb,stackdriver,tempo,zipkin
   GF_PLUGINS_PLUGIN_ADMIN_ENABLED: "false"
   GF_PLUGINS_PREINSTALL: victoriametrics-logs-datasource,canvas
   GF_PUBLIC_DASHBOARDS_ENABLED: "false"
