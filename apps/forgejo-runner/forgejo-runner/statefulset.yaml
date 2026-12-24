@@ -28,8 +28,6 @@ spec:
       serviceAccountName: forgejo-runner
       automountServiceAccountToken: false
       enableServiceLinks: false
-      # Map container root inside docker:dind to an unprivileged host UID.
-      hostUsers: false
       terminationGracePeriodSeconds: 60
       securityContext:
         fsGroup: 1000
