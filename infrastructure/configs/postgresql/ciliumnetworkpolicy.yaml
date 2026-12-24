@@ -59,8 +59,6 @@ spec:
             io.kubernetes.pod.namespace: soju
         - matchLabels:
             io.kubernetes.pod.namespace: vaultwarden
-        - matchLabels:
-            io.kubernetes.pod.namespace: woodpecker-ci
       toPorts:
         - ports:
             - port: "5432"

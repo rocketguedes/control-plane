@@ -205,13 +205,6 @@ spec:
         - ports:
             - port: "9090"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: woodpecker-ci
-      toPorts:
-        - ports:
-            - port: "9001"
-              protocol: TCP
     - toFQDNs:
         - matchName: gamesnolinux.com.br
       toPorts:

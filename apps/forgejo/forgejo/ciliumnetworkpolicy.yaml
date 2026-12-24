@@ -55,7 +55,6 @@ spec:
     - toFQDNs:
         - matchName: accounts.guedescloud.com.br
         - matchName: chat.guedescloud.com.br
-        - matchName: ci.guedescloud.com.br
         - matchName: github.com
       toPorts:
         - ports:

@@ -2,7 +2,6 @@ locals {
   public_subdomains = toset([
     "accounts",
     "chat",
-    "ci",
     "connect",
     "forge",
     "push",

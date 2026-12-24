@@ -24,4 +24,3 @@ resources:
   - traefik.yaml
   - vaultwarden.yaml
   - vector.yaml
-  - woodpecker-ci.yaml
