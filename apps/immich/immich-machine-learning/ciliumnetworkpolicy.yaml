@@ -48,8 +48,7 @@ spec:
     - toFQDNs:
         - matchName: huggingface.co
         - matchPattern: "*.huggingface.co"
-        - matchPattern: "*.hf.co"
-        - matchPattern: "*.xethub.hf.co"
+        - matchPattern: "**.hf.co"
         - matchName: github.com
         - matchPattern: "*.githubusercontent.com"
       toPorts:
