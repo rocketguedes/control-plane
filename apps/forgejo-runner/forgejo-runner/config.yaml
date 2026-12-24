@@ -13,8 +13,7 @@ runner:
   fetch_interval: 2s
   report_interval: 1s
   labels:
-    - docker-cli:docker://code.forgejo.org/oci/docker:cli
-    - node:docker://code.forgejo.org/oci/node:lts
+    - ubuntu-latest:docker://docker.io/gitea/runner-images:ubuntu-latest
 
 cache:
   enabled: true
