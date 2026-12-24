@@ -12,6 +12,7 @@ resources:
   - headlamp.yaml
   - headscale.yaml
   - hytale.yaml
+  - immich.yaml
   - livekit.yaml
   - lldap.yaml
   - monitoring.yaml
