@@ -1,0 +1,75 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: forgejo-runner
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+  dependsOn:
+    - name: forgejo
+    - name: namespaces
+  interval: 1h0m0s
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: forgejo-runner
+    namespace: forgejo-runner
+  timeout: 5m0s
+  wait: true
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: forgejo-runner
+  namespace: flux-system
+spec:
+  image: data.forgejo.org/forgejo/runner
+  interval: 1h
+  secretRef:
+    name: regcred
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: forgejo-runner
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: forgejo-runner
+  filterTags:
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+  digestReflectionPolicy: Always
+  interval: 1h
+  policy:
+    semver:
+      range: "13.x"
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: docker-dind
+  namespace: flux-system
+spec:
+  image: docker.io/library/docker
+  interval: 1h
+  secretRef:
+    name: regcred
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: docker-dind
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: docker-dind
+  filterTags:
+    pattern: '^(?P<version>[0-9]+\.[0-9]+\.[0-9]+)-dind$'
+    extract: "$version"
+  digestReflectionPolicy: Always
+  interval: 1h
+  policy:
+    semver:
+      range: "29.x"
