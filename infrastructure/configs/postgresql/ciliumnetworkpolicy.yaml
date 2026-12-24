@@ -44,6 +44,8 @@ spec:
             io.kubernetes.pod.namespace: forgejo
         - matchLabels:
             io.kubernetes.pod.namespace: gatus
+        - matchLabels:
+            io.kubernetes.pod.namespace: immich
         # KEDA ScaledObject in audiomuse-ai queries Postgres directly.
         - matchLabels:
             io.kubernetes.pod.namespace: keda
