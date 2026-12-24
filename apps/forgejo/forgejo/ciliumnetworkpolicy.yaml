@@ -15,12 +15,14 @@ spec:
   ingress:
     - fromEntities:
         - host
-        - ingress
       toPorts:
         - ports:
             - port: "3000"
               protocol: TCP
     - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: traefik
+            app.kubernetes.io/name: traefik
         - matchLabels:
             io.kubernetes.pod.namespace: monitoring
             app.kubernetes.io/name: victoria-metrics-single

@@ -3,7 +3,6 @@ locals {
     "accounts",
     "chat",
     "connect",
-    "forge",
     "push",
     "rtc",
   ])
