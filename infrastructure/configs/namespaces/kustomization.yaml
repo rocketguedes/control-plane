@@ -20,7 +20,6 @@ resources:
   - ntfy.yaml
   - postgresql.yaml
   - reloader.yaml
-  - soju.yaml
   - traefik.yaml
   - vaultwarden.yaml
   - vector.yaml

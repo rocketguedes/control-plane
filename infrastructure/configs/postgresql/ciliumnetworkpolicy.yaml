@@ -56,8 +56,6 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: ntfy
         - matchLabels:
-            io.kubernetes.pod.namespace: soju
-        - matchLabels:
             io.kubernetes.pod.namespace: vaultwarden
       toPorts:
         - ports:
