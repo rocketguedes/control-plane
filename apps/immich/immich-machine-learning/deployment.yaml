@@ -11,6 +11,8 @@ metadata:
 spec:
   replicas: 1
   revisionHistoryLimit: 0
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/name: immich
@@ -90,7 +92,8 @@ spec:
             failureThreshold: 3
       volumes:
         - name: ml-model-cache
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: immich-machine-learning-cache
         - name: ml-dotcache
           emptyDir: {}
         - name: ml-config

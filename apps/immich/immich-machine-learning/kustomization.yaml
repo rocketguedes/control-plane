@@ -5,6 +5,7 @@ resources:
   - ciliumnetworkpolicy.yaml
   - configmap.yaml
   - deployment.yaml
+  - persistentvolumeclaim.yaml
   - service.yaml
   - serviceaccount.yaml
 images:
