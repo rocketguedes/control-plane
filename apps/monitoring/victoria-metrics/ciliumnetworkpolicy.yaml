@@ -81,14 +81,6 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            io.kubernetes.pod.namespace: buildkit
-            app.kubernetes.io/name: buildkit
-      toPorts:
-        - ports:
-            - port: "6060"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
             io.kubernetes.pod.namespace: cert-manager
       toPorts:
         - ports:
