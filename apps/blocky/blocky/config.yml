@@ -45,6 +45,9 @@ blocking:
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.winoffice.txt
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.samsung.txt
   allowlists:
+    bypass:
+      - |
+        pkgs.tailscale.com
     referral:
       - |
         open.spotify.com
