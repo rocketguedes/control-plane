@@ -8,7 +8,7 @@ metadata:
     app.kubernetes.io/component: forgejo
 data:
   FORGEJO____APP_NAME: Forgejo
-  FORGEJO__ACTIONS__ENABLED: "false"
+  FORGEJO__ACTIONS__ENABLED: "true"
   FORGEJO__ADMIN__EXTERNAL_USER_DISABLE_FEATURES: manage_password
   FORGEJO__API__ENABLE_SWAGGER: "false"
   FORGEJO__CACHE__ADAPTER: twoqueue
