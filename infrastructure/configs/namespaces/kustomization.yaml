@@ -8,6 +8,7 @@ resources:
   - cert-manager.yaml
   - feishin.yaml
   - fluxer.yaml
+  - forgejo-runner.yaml
   - forgejo.yaml
   - gatus.yaml
   - headlamp.yaml
