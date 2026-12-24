@@ -12,3 +12,5 @@ spec:
   resources:
     requests:
       storage: 80Gi
+  storageClassName: ""
+  volumeName: immich-library
