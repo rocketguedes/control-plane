@@ -6,6 +6,7 @@ resources:
   - configmap.yaml
   - deployment.yaml
   - persistentvolumeclaim.yaml
+  - secret.yaml
   - service.yaml
   - serviceaccount.yaml
 images:
