@@ -62,8 +62,8 @@ spec:
               cpu: 30m
               memory: 1Gi
             limits:
-              cpu: 1500m
-              memory: 2Gi
+              cpu: 2000m
+              memory: 3Gi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
