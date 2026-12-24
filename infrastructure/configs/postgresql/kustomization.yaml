@@ -6,13 +6,13 @@ resources:
   - cluster.yaml
 images:
   - name: ghcr.io/cloudnative-pg/postgresql
-    newTag: 18.7-standard-trixie # {"$imagepolicy": "flux-system:postgresql:tag"}
-    digest: sha256:23719505c7cc417b043ffd9998b44ab8d57fec1d92f0bf11b231a1754a5962f2 # {"$imagepolicy": "flux-system:postgresql:digest"}
+    newTag: 19.0-standard-trixie # {"$imagepolicy": "flux-system:postgresql:tag"}
+    digest: sha256:3cf030e4f55fe5cc8f1ca8b8cd8ae0de8f6a3e532500a6d6e4c13131e99f559c # {"$imagepolicy": "flux-system:postgresql:digest"}
   - name: ghcr.io/pgsty/cnpg/vchord
-    newTag: 1.5.0-18 # {"$imagepolicy": "flux-system:vchord:tag"}
-    digest: sha256:4d9b1d96766b90ca7b81627f7487b1425661daa1cb701ce0e1d42eedd2ca5b32 # {"$imagepolicy": "flux-system:vchord:digest"}
+    newTag: 1.5.0-19 # {"$imagepolicy": "flux-system:vchord:tag"}
+    digest: sha256:b153163e0c6d131f946849c9fb18b4e40bd5da375d83585a0bcc45af84c0893f # {"$imagepolicy": "flux-system:vchord:digest"}
 labels:
   - pairs:
-      app.kubernetes.io/version: 18.7-standard-trixie # {"$imagepolicy": "flux-system:postgresql:tag"}
+      app.kubernetes.io/version: 19.0-standard-trixie # {"$imagepolicy": "flux-system:postgresql:tag"}
 configurations:
   - images.yaml
