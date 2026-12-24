@@ -49,6 +49,7 @@ spec:
         - matchName: huggingface.co
         - matchPattern: "*.huggingface.co"
         - matchPattern: "*.hf.co"
+        - matchPattern: "*.xethub.hf.co"
         - matchName: github.com
         - matchPattern: "*.githubusercontent.com"
       toPorts:
