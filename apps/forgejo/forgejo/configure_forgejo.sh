@@ -63,4 +63,10 @@ function configure_oauth() {
 
 configure_oauth
 
+function configure_runner() {
+  forgejo -c "${GITEA_APP_INI}" forgejo-cli actions register --keep-labels --secret "${SHARED_SECRET}"
+}
+
+configure_runner
+
 echo '==== END FORGEJO CONFIGURATION ===='
