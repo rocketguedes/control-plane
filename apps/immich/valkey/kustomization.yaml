@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: immich
+resources:
+  - ciliumnetworkpolicy.yaml
+  - deployment.yaml
+  - service.yaml
+  - serviceaccount.yaml
+images:
+  - name: docker.io/valkey/valkey
+    newTag: 9.2.2-alpine3.25 # {"$imagepolicy": "flux-system:valkey:tag"}
+    digest: sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c # {"$imagepolicy": "flux-system:valkey:digest"}
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: immich
+      app.kubernetes.io/version: 9.2.2-alpine3.25 # {"$imagepolicy": "flux-system:valkey:tag"}
