@@ -11,12 +11,12 @@ resources:
   - statefulset.yaml
 images:
   - name: ghcr.io/fluxerapp/fluxer-unfurl
-    newTag: 2026.1217.212040 # {"$imagepolicy": "flux-system:fluxer-unfurl:tag"}
-    digest: sha256:5e1cfb76da014131f2ebe7b2aee717e33da8b5b292ba9c961a4da8f4da9b73bf # {"$imagepolicy": "flux-system:fluxer-unfurl:digest"}
+    newTag: 2026.1223.175324 # {"$imagepolicy": "flux-system:fluxer-unfurl:tag"}
+    digest: sha256:f1a73b03d0f0c07552d7984546a9fd77a78bb984e2d12092fd2c4d319b250c1f # {"$imagepolicy": "flux-system:fluxer-unfurl:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2026.1217.212040 # {"$imagepolicy": "flux-system:fluxer-unfurl:tag"}
+      app.kubernetes.io/version: 2026.1223.175324 # {"$imagepolicy": "flux-system:fluxer-unfurl:tag"}
