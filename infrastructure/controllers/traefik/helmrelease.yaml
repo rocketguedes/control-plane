@@ -48,6 +48,13 @@ spec:
             enabled: false
     gateway:
       enabled: false
+    ports:
+      websecure:
+        transport:
+          respondingTimeouts:
+            readTimeout: 600s
+            writeTimeout: 600s
+            idleTimeout: 600s
     service:
       spec:
         type: ClusterIP
