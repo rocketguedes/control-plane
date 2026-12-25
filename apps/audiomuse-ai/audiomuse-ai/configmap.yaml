@@ -25,6 +25,7 @@ data:
   OIDC_REDIRECT_URI: https://discover.guedescloud.com.br/auth/oidc/callback
   OIDC_SCOPES: openid profile email groups
   OIDC_USER_GROUP: music
+  PLUGINS_ENABLED: "false"
   POSTGRES_DB: audiomusedb
   POSTGRES_HOST: postgresql-rw.postgresql.svc.cluster.local
   POSTGRES_PORT: "5432"
