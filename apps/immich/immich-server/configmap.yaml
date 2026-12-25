@@ -28,6 +28,8 @@ data:
   IMMICH_CONFIG_OAUTH_ISSUER_URL: https://accounts.guedescloud.com.br/.well-known/openid-configuration
   IMMICH_CONFIG_OAUTH_SCOPE: openid email profile immich_scope
   IMMICH_CONFIG_PASSWORD_LOGIN_ENABLED: "false"
+  IMMICH_CONFIG_STORAGE_TEMPLATE_ENABLED: "true"
+  IMMICH_CONFIG_STORAGE_TEMPLATE_TEMPLATE: "{{y}}/{{MM}}/{{dd}}/{{filename}}"
   IMMICH_LOG_FORMAT: json
   IMMICH_TELEMETRY_INCLUDE: all
   IMMICH_TRUSTED_PROXIES: 10.42.0.0/16,10.43.0.0/16,fd42::/56,fd43::/112
