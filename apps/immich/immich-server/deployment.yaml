@@ -61,6 +61,8 @@ spec:
               mountPath: /data
             - name: cache
               mountPath: /cache
+            - name: tmp
+              mountPath: /tmp
           resources:
             requests:
               cpu: 30m
@@ -100,4 +102,6 @@ spec:
           persistentVolumeClaim:
             claimName: immich-library-pvc
         - name: cache
+          emptyDir: {}
+        - name: tmp
           emptyDir: {}
