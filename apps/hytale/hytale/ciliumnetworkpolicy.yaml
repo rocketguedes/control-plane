@@ -42,11 +42,12 @@ spec:
             dns:
               - matchPattern: "*"
     - toFQDNs:
-        - matchName: oauth.accounts.hytale.com
-        - matchName: sessions.hytale.com
         - matchName: account-data.hytale.com
-        - matchName: server-discovery.hytale.com
         - matchName: ht-game-assets-release.de7106a42bcf6cf632edbccda3ea1394.r2.cloudflarestorage.com
+        - matchName: liveconfig.hytale.com
+        - matchName: oauth.accounts.hytale.com
+        - matchName: server-discovery.hytale.com
+        - matchName: sessions.hytale.com
       toPorts:
         - ports:
             - port: "443"
