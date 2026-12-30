@@ -50,6 +50,10 @@ data:
   FLUXER_SEARCH_ENGINE: meilisearch
   FLUXER_SEARCH_URL: http://meilisearch:7700
   FLUXER_SELF_HOSTED: "true"
+  FLUXER_SSO_AUTO_PROVISION: "true"
+  FLUXER_SSO_CLIENT_ID: fluxer
+  FLUXER_SSO_ENABLED: "true"
+  FLUXER_SSO_ISSUER: https://accounts.guedescloud.com.br
   FLUXER_TRUST_CLIENT_IP_HEADER: "true"
   FLUXER_VAPID_EMAIL: admin@chat.guedescloud.com.br
   FLUXER_VOICE_P2P_STUN_URLS: "stun:global.stun.twilio.com:3478,stun:stun.l.google.com:19302"
