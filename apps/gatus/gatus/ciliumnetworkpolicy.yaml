@@ -47,70 +47,11 @@ spec:
               - matchPattern: "*"
     - toEndpoints:
         - matchLabels:
-            io.kubernetes.pod.namespace: postgresql
-            cnpg.io/cluster: postgresql
-            app.kubernetes.io/component: database
-      toPorts:
-        - ports:
-            - port: "5432"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: ntfy
-            app.kubernetes.io/name: ntfy
-            app.kubernetes.io/component: ntfy-pod
-      toPorts:
-        - ports:
-            - port: "8093"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
             io.kubernetes.pod.namespace: authelia
             app.kubernetes.io/name: authelia
       toPorts:
         - ports:
             - port: "9091"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: headscale
-            app.kubernetes.io/name: headscale
-      toPorts:
-        - ports:
-            - port: "8080"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: vaultwarden
-            app.kubernetes.io/name: vaultwarden
-      toPorts:
-        - ports:
-            - port: "8080"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: livekit
-            app.kubernetes.io/name: livekit
-      toPorts:
-        - ports:
-            - port: "7880"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: fluxer
-            app.kubernetes.io/name: api
-            app.kubernetes.io/component: api
-      toPorts:
-        - ports:
-            - port: "8080"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: navidrome
-            app.kubernetes.io/name: navidrome
-      toPorts:
-        - ports:
-            - port: "4533"
               protocol: TCP
     - toEndpoints:
         - matchLabels:
@@ -124,11 +65,20 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            io.kubernetes.pod.namespace: lldap
-            app.kubernetes.io/name: lldap
+            io.kubernetes.pod.namespace: fluxer
+            app.kubernetes.io/name: api
+            app.kubernetes.io/component: api
       toPorts:
         - ports:
-            - port: "17170"
+            - port: "8080"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: headscale
+            app.kubernetes.io/name: headscale
+      toPorts:
+        - ports:
+            - port: "8080"
               protocol: TCP
     - toEndpoints:
         - matchLabels:
@@ -137,6 +87,56 @@ spec:
       toPorts:
         - ports:
             - port: "5523"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: livekit
+            app.kubernetes.io/name: livekit
+      toPorts:
+        - ports:
+            - port: "7880"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: lldap
+            app.kubernetes.io/name: lldap
+      toPorts:
+        - ports:
+            - port: "17170"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: navidrome
+            app.kubernetes.io/name: navidrome
+      toPorts:
+        - ports:
+            - port: "4533"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: ntfy
+            app.kubernetes.io/name: ntfy
+            app.kubernetes.io/component: ntfy-pod
+      toPorts:
+        - ports:
+            - port: "8093"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: postgresql
+            cnpg.io/cluster: postgresql
+            app.kubernetes.io/component: database
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: vaultwarden
+            app.kubernetes.io/name: vaultwarden
+      toPorts:
+        - ports:
+            - port: "8080"
               protocol: TCP
     - toFQDNs:
         - matchName: api.telegram.org
