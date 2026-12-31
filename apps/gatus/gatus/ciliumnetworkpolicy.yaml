@@ -122,6 +122,14 @@ spec:
               protocol: UDP
             - port: "53"
               protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: lldap
+            app.kubernetes.io/name: lldap
+      toPorts:
+        - ports:
+            - port: "17170"
+              protocol: TCP
     - toFQDNs:
         - matchName: api.telegram.org
       toPorts:

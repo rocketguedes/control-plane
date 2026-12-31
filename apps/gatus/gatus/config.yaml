@@ -114,6 +114,15 @@ endpoints:
     alerts:
       - type: ntfy
 
+  - name: lldap
+    group: core
+    url: "http://lldap-service.lldap.svc.cluster.local:17170/health"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+    alerts:
+      - type: ntfy
+
   - name: hytale-community
     group: games
     url: "https://gamesnolinux.com.br:5523/ApexHosting/PrometheusExporter/metrics"
