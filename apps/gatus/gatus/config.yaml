@@ -123,6 +123,16 @@ endpoints:
     alerts:
       - type: ntfy
 
+  - name: hytale
+    group: games
+    url: "http://hytale.hytale.svc.cluster.local:5523/ApexHosting/PrometheusExporter/metrics"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY] == pat(*hytale_players_online*)"
+    alerts:
+      - type: ntfy
+
   - name: hytale-community
     group: games
     url: "https://gamesnolinux.com.br:5523/ApexHosting/PrometheusExporter/metrics"

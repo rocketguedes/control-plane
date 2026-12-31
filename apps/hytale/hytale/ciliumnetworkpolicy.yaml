@@ -22,6 +22,9 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: monitoring
             app.kubernetes.io/name: victoria-metrics-single
+        - matchLabels:
+            io.kubernetes.pod.namespace: gatus
+            app.kubernetes.io/name: gatus
       toPorts:
         - ports:
             - port: "5523"

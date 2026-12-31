@@ -130,6 +130,14 @@ spec:
         - ports:
             - port: "17170"
               protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: hytale
+            app.kubernetes.io/name: hytale
+      toPorts:
+        - ports:
+            - port: "5523"
+              protocol: TCP
     - toFQDNs:
         - matchName: api.telegram.org
       toPorts:
