@@ -32,6 +32,16 @@ spec:
         - ports:
             - port: "4000"
               protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: gatus
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
   egress:
     # Enable DNS proxy so toFQDNs rules resolve dynamically.
     - toEndpoints:

@@ -102,6 +102,18 @@ endpoints:
     alerts:
       - type: ntfy
 
+  - name: blocky
+    group: core
+    url: "blocky.blocky.svc.cluster.local"
+    interval: 30s
+    dns:
+      query-name: "healthcheck.blocky"
+      query-type: "A"
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+    alerts:
+      - type: ntfy
+
   - name: hytale-community
     group: games
     url: "https://gamesnolinux.com.br:5523/ApexHosting/PrometheusExporter/metrics"

@@ -112,6 +112,16 @@ spec:
         - ports:
             - port: "4533"
               protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: blocky
+            app.kubernetes.io/name: blocky
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
     - toFQDNs:
         - matchName: api.telegram.org
       toPorts:
