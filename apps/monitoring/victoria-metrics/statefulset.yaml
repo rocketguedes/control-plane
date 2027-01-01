@@ -40,6 +40,7 @@ spec:
         - name: vmsingle
           image: docker.io/victoriametrics/victoria-metrics
           args:
+            - --enableTCP6
             - --envflag.enable
             - --envflag.prefix=VM_
             - --httpListenAddr=:8428

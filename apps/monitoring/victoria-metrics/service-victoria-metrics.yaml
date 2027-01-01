@@ -8,6 +8,7 @@ metadata:
     app.kubernetes.io/component: server
 spec:
   clusterIP: None
+  ipFamilyPolicy: PreferDualStack
   selector:
     app.kubernetes.io/name: victoria-metrics-single
     app.kubernetes.io/instance: victoria-metrics-single
