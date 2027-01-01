@@ -11,12 +11,12 @@ resources:
   - statefulset.yaml
 images:
   - name: ghcr.io/fluxerapp/fluxer-messages
-    newTag: 2026.1213.45714 # {"$imagepolicy": "flux-system:fluxer-messages:tag"}
-    digest: sha256:4c3dcc2e1c6f3a8573bed2cde8edc8c08f599b80ac386e671912f84d9f08e068 # {"$imagepolicy": "flux-system:fluxer-messages:digest"}
+    newTag: 2026.1229.42238 # {"$imagepolicy": "flux-system:fluxer-messages:tag"}
+    digest: sha256:201af39ca1c062e42a8d298ac985528ebbabc2af7e4b03ce0423ffa23ef8c38f # {"$imagepolicy": "flux-system:fluxer-messages:digest"}
   - name: docker.io/library/busybox
     newTag: 1.38.0 # {"$imagepolicy": "flux-system:busybox:tag"}
     digest: sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5 # {"$imagepolicy": "flux-system:busybox:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: 2026.1213.45714 # {"$imagepolicy": "flux-system:fluxer-messages:tag"}
+      app.kubernetes.io/version: 2026.1229.42238 # {"$imagepolicy": "flux-system:fluxer-messages:tag"}
