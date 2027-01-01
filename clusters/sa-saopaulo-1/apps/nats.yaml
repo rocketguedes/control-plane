@@ -25,4 +25,4 @@ spec:
   interval: 1h
   policy:
     semver:
-      range: "2.14.x"
+      range: "2.15.x"
