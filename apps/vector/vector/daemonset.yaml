@@ -39,7 +39,6 @@ spec:
         - name: vector
           image: docker.io/timberio/vector
           args:
-            - -w
             - --config-dir
             - /etc/vector/
           env:
