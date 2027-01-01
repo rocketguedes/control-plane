@@ -8,6 +8,9 @@ metadata:
     app.kubernetes.io/component: flask
 spec:
   clusterIP: None
+  # SingleStack (IPv4): upstream supervisord.conf hardcodes
+  # `gunicorn --bind 0.0.0.0:8000` on the CLI (overrides GUNICORN_CMD_ARGS).
+  ipFamilyPolicy: SingleStack
   selector:
     app.kubernetes.io/name: audiomuse-ai
     app.kubernetes.io/instance: audiomuse-ai

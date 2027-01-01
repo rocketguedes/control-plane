@@ -8,6 +8,8 @@ metadata:
     app.kubernetes.io/component: worker
 spec:
   clusterIP: None
+  # Headless service required by StatefulSet; worker exposes no network listener.
+  ipFamilyPolicy: SingleStack
   selector:
     app.kubernetes.io/name: audiomuse-ai
     app.kubernetes.io/instance: audiomuse-ai
