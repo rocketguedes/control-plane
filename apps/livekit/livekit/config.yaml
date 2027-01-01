@@ -12,6 +12,7 @@ prometheus:
 
 logging:
   level: info
+  json: true
 
 webhook:
   urls:
