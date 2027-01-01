@@ -9,9 +9,9 @@ resources:
   - statefulset.yaml
 images:
   - name: docker.io/chrislusf/seaweedfs
-    newTag: "4.47" # {"$imagepolicy": "flux-system:seaweedfs:tag"}
-    digest: sha256:ce9e796f1fe6f06968f4c04bdaf8f678dad9c8acdfef3d244133d71bfa6bf882 # {"$imagepolicy": "flux-system:seaweedfs:digest"}
+    newTag: "4.60" # {"$imagepolicy": "flux-system:seaweedfs:tag"}
+    digest: sha256:0a796e4ce986c7ebe3993de8b356ef5c702fe113f18ce999b82f872170e98bae # {"$imagepolicy": "flux-system:seaweedfs:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: "4.47" # {"$imagepolicy": "flux-system:seaweedfs:tag"}
+      app.kubernetes.io/version: "4.60" # {"$imagepolicy": "flux-system:seaweedfs:tag"}
