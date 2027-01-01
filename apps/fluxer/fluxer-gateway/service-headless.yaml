@@ -8,6 +8,9 @@ metadata:
     app.kubernetes.io/component: gateway
 spec:
   clusterIP: None
+  # SingleStack (IPv4): Erlang distribution uses IPv4 POD_IP (epmd/erl-dist),
+  # status.gleam hardcodes 0.0.0.0 on port 8082, and probes/preStop hit 127.0.0.1:8080.
+  ipFamilyPolicy: SingleStack
   publishNotReadyAddresses: true
   selector:
     app.kubernetes.io/name: gateway

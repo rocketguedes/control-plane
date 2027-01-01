@@ -7,6 +7,9 @@ metadata:
     app.kubernetes.io/instance: fluxer
     app.kubernetes.io/component: gateway
 spec:
+  # SingleStack (IPv4): Erlang distribution uses IPv4 POD_IP (epmd/erl-dist),
+  # status.gleam hardcodes 0.0.0.0 on port 8082, and probes/preStop hit 127.0.0.1:8080.
+  ipFamilyPolicy: SingleStack
   selector:
     app.kubernetes.io/name: gateway
     app.kubernetes.io/instance: fluxer
