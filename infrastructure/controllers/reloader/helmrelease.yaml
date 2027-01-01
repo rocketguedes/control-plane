@@ -23,6 +23,7 @@ spec:
     mode: enabled
   values:
     reloader:
+      logFormat: json
       reloadStrategy: annotations
       deployment:
         containerSecurityContext:
