@@ -8,6 +8,7 @@ metadata:
     app.kubernetes.io/component: svc
 spec:
   clusterIP: None
+  ipFamilyPolicy: PreferDualStack
   publishNotReadyAddresses: true
   selector:
     app.kubernetes.io/name: gifs-shard

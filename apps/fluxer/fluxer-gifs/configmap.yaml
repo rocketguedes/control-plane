@@ -9,6 +9,7 @@ metadata:
 data:
   FLUXER_MEDIA_ENDPOINT: https://chat.guedescloud.com.br/media
   FLUXER_MEDIA_PROXY_PUBLIC_ENDPOINT: https://chat.guedescloud.com.br/media
+  FLUXER_SVC_LISTEN_HOST: '[::]'
   FLUXER_SVC_NAME: gifs
   FLUXER_SVC_NATS_URL: nats://nats:4222
   FLUXER_SVC_PORT: '8090'

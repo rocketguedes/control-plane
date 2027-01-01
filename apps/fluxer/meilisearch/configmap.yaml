@@ -8,6 +8,7 @@ metadata:
     app.kubernetes.io/component: search
 data:
   MEILI_ENV: production
+  MEILI_HTTP_ADDR: "[::]:7700"
   MEILI_MAX_INDEXING_MEMORY: 256mb
   MEILI_MAX_INDEXING_THREADS: '2'
   MEILI_NO_ANALYTICS: 'true'

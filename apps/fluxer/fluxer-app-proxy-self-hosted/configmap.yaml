@@ -10,6 +10,7 @@ data:
   DISCOVERY_REFRESH_INTERVAL_MS: '5000'
   DISCOVERY_UPSTREAM_URL: http://api:8080/.well-known/fluxer
   FLUXER_APP_PRODUCT_NAME: Guedes Cloud
+  FLUXER_APP_PROXY_HOST: '[::]'
   FLUXER_APP_PROXY_PORT: '8080'
   FLUXER_LIVEKIT_URL: wss://rtc.guedescloud.com.br
   FLUXER_MEDIA_ENDPOINT: https://chat.guedescloud.com.br/media

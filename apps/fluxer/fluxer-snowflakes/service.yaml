@@ -7,6 +7,7 @@ metadata:
     app.kubernetes.io/instance: fluxer
     app.kubernetes.io/component: svc
 spec:
+  ipFamilyPolicy: PreferDualStack
   selector:
     app.kubernetes.io/name: snowflakes
     app.kubernetes.io/instance: fluxer
