@@ -9,9 +9,9 @@ resources:
   - statefulset.yaml
 images:
   - name: docker.io/getmeili/meilisearch
-    newTag: v1.53.3 # {"$imagepolicy": "flux-system:meilisearch:tag"}
-    digest: sha256:cf9bb47e8ecf080f0b3ca33f58a2f9d1e382d5479d360541df05e1c49841e4a9 # {"$imagepolicy": "flux-system:meilisearch:digest"}
+    newTag: v1.60.2 # {"$imagepolicy": "flux-system:meilisearch:tag"}
+    digest: sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64 # {"$imagepolicy": "flux-system:meilisearch:digest"}
 labels:
   - pairs:
       app.kubernetes.io/part-of: fluxer
-      app.kubernetes.io/version: v1.53.3 # {"$imagepolicy": "flux-system:meilisearch:tag"}
+      app.kubernetes.io/version: v1.60.2 # {"$imagepolicy": "flux-system:meilisearch:tag"}
