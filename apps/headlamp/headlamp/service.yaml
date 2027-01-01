@@ -6,6 +6,7 @@ metadata:
     app.kubernetes.io/name: headlamp
     app.kubernetes.io/instance: headlamp
 spec:
+  ipFamilyPolicy: PreferDualStack
   selector:
     app.kubernetes.io/name: headlamp
     app.kubernetes.io/instance: headlamp
