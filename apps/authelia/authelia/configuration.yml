@@ -125,14 +125,12 @@ identity_providers:
           - "openid"
           - "profile"
           - "email"
-          - "offline_access"
         grant_types:
           - "authorization_code"
-          - "refresh_token"
         response_types:
           - "code"
         authorization_policy: "admin_only"
-        consent_mode: "auto"
+        consent_mode: "implicit"
       - client_id: "headlamp"
         client_name: "headlamp"
         public: true
