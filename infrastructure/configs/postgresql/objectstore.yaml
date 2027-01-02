@@ -24,6 +24,9 @@ spec:
       compression: zstd
     data:
       compression: zstd
+      additionalCommandArgs:
+        - "--max-archive-size=256MB"
+        - "--min-chunk-size=1GB"
   retentionPolicy: "14d"
   instanceSidecarConfiguration:
     env:
