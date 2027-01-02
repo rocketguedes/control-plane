@@ -4,16 +4,16 @@ metadata:
   name: valkey
   labels:
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/instance: valkey
-    app.kubernetes.io/component: valkey
+    app.kubernetes.io/instance: authelia
+    app.kubernetes.io/component: cache
 spec:
   ipFamilyPolicy: PreferDualStack
   selector:
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/instance: valkey
-    app.kubernetes.io/component: valkey
+    app.kubernetes.io/instance: authelia
+    app.kubernetes.io/component: cache
   ports:
-    - name: valkey
+    - name: redis
       protocol: TCP
       port: 6379
-      targetPort: valkey
+      targetPort: redis

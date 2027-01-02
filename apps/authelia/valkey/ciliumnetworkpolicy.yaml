@@ -1,0 +1,27 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: valkey
+  labels:
+    app.kubernetes.io/name: valkey
+    app.kubernetes.io/instance: authelia
+    app.kubernetes.io/component: cache
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: valkey
+      app.kubernetes.io/instance: authelia
+      app.kubernetes.io/component: cache
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: authelia
+            app.kubernetes.io/name: authelia
+      toPorts:
+        - ports:
+            - port: "6379"
+              protocol: TCP
+  # Explicit deny rule so Cilium enables egress enforcement (v1.20.6 bug).
+  egressDeny:
+    - toEntities:
+        - all

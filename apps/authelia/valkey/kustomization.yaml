@@ -2,12 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: authelia
 resources:
-  - deployment.yaml
-  - networkpolicy.yaml
-  - persistentvolumeclaim.yaml
+  - ciliumnetworkpolicy.yaml
   - secret.yaml
   - service.yaml
   - serviceaccount.yaml
+  - statefulset.yaml
 images:
   - name: docker.io/valkey/valkey
     newTag: 9.2.2-alpine3.25 # {"$imagepolicy": "flux-system:valkey:tag"}

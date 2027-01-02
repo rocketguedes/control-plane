@@ -1,29 +1,28 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: valkey
   labels:
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/instance: valkey
-    app.kubernetes.io/component: valkey
+    app.kubernetes.io/instance: authelia
+    app.kubernetes.io/component: cache
   annotations:
     reloader.stakater.com/auto: "true"
 spec:
   replicas: 1
-  revisionHistoryLimit: 0
   selector:
     matchLabels:
       app.kubernetes.io/name: valkey
-      app.kubernetes.io/instance: valkey
-      app.kubernetes.io/component: valkey
-  strategy:
-    type: Recreate
+      app.kubernetes.io/instance: authelia
+      app.kubernetes.io/component: cache
+  serviceName: valkey
+  podManagementPolicy: Parallel
   template:
     metadata:
       labels:
         app.kubernetes.io/name: valkey
-        app.kubernetes.io/instance: valkey
-        app.kubernetes.io/component: valkey
+        app.kubernetes.io/instance: authelia
+        app.kubernetes.io/component: cache
     spec:
       serviceAccountName: valkey
       automountServiceAccountToken: false
@@ -37,9 +36,18 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: server
+        - name: valkey
           image: docker.io/valkey/valkey
-          args:
+          command:
+            - valkey-server
+            - --appendonly
+            - 'yes'
+            - --appendfsync
+            - everysec
+            - --dir
+            - /data
+            - --save
+            - ''
             - --maxmemory
             - 50mb
             - --maxmemory-policy
@@ -55,11 +63,11 @@ spec:
             - name: VALKEY_LOG_LEVEL
               value: notice
           ports:
-            - name: valkey
+            - name: redis
               containerPort: 6379
               protocol: TCP
           volumeMounts:
-            - name: persistent
+            - name: data
               mountPath: /data
           resources:
             requests:
@@ -81,7 +89,7 @@ spec:
                 - valkey-cli ping | grep -q PONG
             initialDelaySeconds: 2
             periodSeconds: 5
-            timeoutSeconds: 10
+            timeoutSeconds: 5
             failureThreshold: 15
           livenessProbe:
             exec:
@@ -90,7 +98,7 @@ spec:
                 - -c
                 - valkey-cli ping | grep -q PONG
             periodSeconds: 30
-            timeoutSeconds: 10
+            timeoutSeconds: 5
             failureThreshold: 3
           readinessProbe:
             exec:
@@ -99,9 +107,17 @@ spec:
                 - -c
                 - valkey-cli ping | grep -q PONG
             periodSeconds: 15
-            timeoutSeconds: 10
+            timeoutSeconds: 5
             failureThreshold: 3
-      volumes:
-        - name: persistent
-          persistentVolumeClaim:
-            claimName: valkey
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
