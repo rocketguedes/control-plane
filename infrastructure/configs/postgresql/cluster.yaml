@@ -30,3 +30,8 @@ spec:
     requests:
       cpu: 150m
       memory: 768Mi
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: postgresql

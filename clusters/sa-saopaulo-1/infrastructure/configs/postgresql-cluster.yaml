@@ -5,6 +5,8 @@ metadata:
   name: postgresql-cluster
   namespace: flux-system
 spec:
+  decryption:
+    provider: sops
   dependsOn:
     - name: cloudnative-pg
     - name: plugin-barman-cloud

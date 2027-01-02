@@ -4,6 +4,9 @@ namespace: postgresql
 resources:
   - ciliumnetworkpolicy.yaml
   - cluster.yaml
+  - objectstore.yaml
+  - s3-creds.yaml
+  - scheduledbackup.yaml
 images:
   - name: ghcr.io/cloudnative-pg/postgresql
     newTag: 19.0-standard-trixie # {"$imagepolicy": "flux-system:postgresql:tag"}

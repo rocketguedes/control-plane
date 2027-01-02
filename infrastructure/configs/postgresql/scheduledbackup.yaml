@@ -1,0 +1,17 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: postgresql-daily
+  labels:
+    app.kubernetes.io/name: postgresql
+    app.kubernetes.io/instance: postgresql
+spec:
+  # 6-field robfig/cron expression (sec min hour dom month dow): daily at 03:00 UTC (00:00 BRT).
+  schedule: "0 0 3 * * *"
+  backupOwnerReference: self
+  immediate: true
+  cluster:
+    name: postgresql
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io

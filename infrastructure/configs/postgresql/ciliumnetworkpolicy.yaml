@@ -64,6 +64,7 @@ spec:
             - port: "5432"
               protocol: TCP
   egress:
+    # Enable DNS proxy so toFQDNs rules resolve dynamically.
     - toEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: kube-system
@@ -73,6 +74,16 @@ spec:
             - port: "53"
               protocol: UDP
             - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+    # Barman Cloud sidecar uploads WAL archives and base backups to Cloudflare R2.
+    - toFQDNs:
+        - matchName: c9addfd661a17c81c06b9ed0b4ec5092.r2.cloudflarestorage.com
+      toPorts:
+        - ports:
+            - port: "443"
               protocol: TCP
     # CNPG instance manager reconciles cluster state via the Kubernetes API.
     - toEntities:
