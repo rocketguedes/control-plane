@@ -27,7 +27,7 @@ spec:
       additionalCommandArgs:
         - "--max-archive-size=256MB"
         - "--min-chunk-size=1GB"
-  retentionPolicy: "14d"
+  retentionPolicy: "7d"
   instanceSidecarConfiguration:
     env:
       - name: AWS_REQUEST_CHECKSUM_CALCULATION
