@@ -1,17 +1,17 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: immich-valkey
+  name: valkey
   labels:
     app.kubernetes.io/name: valkey
     app.kubernetes.io/instance: immich
-    app.kubernetes.io/component: valkey
+    app.kubernetes.io/component: cache
 spec:
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: valkey
       app.kubernetes.io/instance: immich
-      app.kubernetes.io/component: valkey
+      app.kubernetes.io/component: cache
   ingress:
     - fromEndpoints:
         - matchLabels:
@@ -23,4 +23,7 @@ spec:
         - ports:
             - port: "6379"
               protocol: TCP
-  egress: []
+  # Explicit deny rule so Cilium enables egress enforcement (v1.20.6 bug).
+  egressDeny:
+    - toEntities:
+        - all

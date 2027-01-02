@@ -3,9 +3,10 @@ kind: Kustomization
 namespace: immich
 resources:
   - ciliumnetworkpolicy.yaml
-  - deployment.yaml
+  - secret.yaml
   - service.yaml
   - serviceaccount.yaml
+  - statefulset.yaml
 images:
   - name: docker.io/valkey/valkey
     newTag: 9.2.2-alpine3.25 # {"$imagepolicy": "flux-system:valkey:tag"}

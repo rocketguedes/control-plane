@@ -41,6 +41,12 @@ spec:
       containers:
         - name: server
           image: ghcr.io/immich-app/immich-server
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: valkey
+                  key: REDIS_PASSWORD
           envFrom:
             - configMapRef:
                 name: immich-server
