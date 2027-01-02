@@ -5,6 +5,7 @@ resources:
   - ciliumnetworkpolicy.yaml
   - secret.yaml
   - service.yaml
+  - serviceaccount.yaml
   - statefulset.yaml
 images:
   - name: docker.io/valkey/valkey

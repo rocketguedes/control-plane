@@ -23,6 +23,7 @@ spec:
         app.kubernetes.io/instance: fluxer
         app.kubernetes.io/component: cache
     spec:
+      serviceAccountName: valkey
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:
@@ -58,6 +59,8 @@ spec:
                 secretKeyRef:
                   name: valkey
                   key: FLUXER_VALKEY_PASSWORD
+            - name: VALKEY_LOG_LEVEL
+              value: notice
           ports:
             - name: redis
               containerPort: 6379
@@ -77,23 +80,32 @@ spec:
             capabilities:
               drop:
                 - ALL
+          startupProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - valkey-cli ping | grep -q PONG
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 15
           livenessProbe:
             exec:
               command:
                 - sh
                 - -c
                 - valkey-cli ping | grep -q PONG
-            initialDelaySeconds: 10
-            periodSeconds: 10
+            periodSeconds: 30
             timeoutSeconds: 5
-            failureThreshold: 6
+            failureThreshold: 3
           readinessProbe:
             exec:
               command:
                 - sh
                 - -c
                 - valkey-cli ping | grep -q PONG
-            periodSeconds: 10
+            periodSeconds: 15
             timeoutSeconds: 5
             failureThreshold: 3
   volumeClaimTemplates:
